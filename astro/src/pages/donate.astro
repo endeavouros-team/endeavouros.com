@@ -1,6 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import { siteData } from '../lib/site';
+import { Image } from 'astro:assets';
+import cover from '../assets/donate/donate-banner.jpg';
+import ocLogo from '../assets/donate/oc-banner-2.png';
+import donateQr from '../assets/donate/donation-qr-code.png';
 const site = await siteData();
 ---
 <Base
@@ -13,6 +17,13 @@ const site = await siteData();
       <p class="lede">
         The ISO is free to download and always will be. Donations keep it running.
       </p>
+      <Image
+        src={cover}
+        alt="Astronaut illustration with the text: Thank you for donating, your trust in us! Our journey wouldn't be made possible without the generosity of our Open Collective community."
+        width={900}
+        loading="eager"
+        class="donate-cover"
+      />
     </div>
   </section>
 
@@ -46,6 +57,16 @@ const site = await siteData();
 
   <section class="section">
     <div class="container stack">
+      <a class="donate-oc" href="https://opencollective.com/endeavouros" rel="noopener noreferrer">
+        <Image
+          src={ocLogo}
+          alt="Open Collective"
+          width={300}
+          densities={[1, 2]}
+          loading="lazy"
+          class="donate-oc-logo"
+        />
+      </a>
       <h2 id="how">How to donate</h2>
       <p>There are two models:</p>
       <ul>
@@ -55,11 +76,6 @@ const site = await siteData();
       <p>
         We are grateful for any amount you consider donating. Every single one makes a
         difference.
-      </p>
-      <p class="hero__actions">
-        <a class="btn btn--primary" href="https://opencollective.com/endeavouros" rel="noopener noreferrer">
-          Donate on Open Collective
-        </a>
       </p>
       <div class="callout">
         <p>
@@ -71,6 +87,57 @@ const site = await siteData();
           count, and the community is the reason this distro exists.
         </p>
       </div>
+      <div class="donate-row">
+        <p class="hero__actions">
+          <a class="btn btn--primary" href="https://opencollective.com/endeavouros" rel="noopener noreferrer">
+            Donate on Open Collective
+          </a>
+        </p>
+        <Image
+          src={donateQr}
+          alt="QR code linking to opencollective.com/endeavouros"
+          width={242}
+          format="png"
+          loading="lazy"
+          class="donate-qr"
+        />
+      </div>
     </div>
   </section>
 </Base>
+
+<style>
+  :global(.donate-cover) {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 30rem;
+    border-radius: 0.5rem;
+  }
+  .donate-oc {
+    display: block;
+    width: fit-content;
+  }
+  :global(.donate-oc-logo) {
+    display: block;
+    width: 15rem;
+    max-width: 100%;
+    height: auto;
+  }
+.donate-row {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5rem;
+  }
+  .donate-row > p {
+    margin: 0;
+  }
+  :global(.donate-qr) {
+    display: block;
+    width: 9rem;
+    max-width: 100%;
+    height: auto;
+  }
+</style>
