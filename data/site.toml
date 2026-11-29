@@ -20,6 +20,8 @@ contentOrigins = [
   "https://openinventionnetwork.com",
   # The development handbook, linked from /info/.
   "https://endeavouros-team.github.io",
+  # Privacy-enhanced YouTube embed on /donate/.
+  "https://www.youtube-nocookie.com",
 ]
 
 # Primary navigation.
