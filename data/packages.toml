@@ -3,19 +3,19 @@
 # edited without touching the site's markup.
 
 [[packages]]
+name = "Dracut"
+desc = "A flexible tool for building initramfs images. Convertible to mkinitcpio if you prefer."
+url  = "https://github.com/dracut-ng/dracut-ng"
+
+[[packages]]
+name = "EOS-hwtool"
+desc = "Our hardware management tool for handling VM and GPU drivers."
+url  = "https://github.com/endeavouros-team/PKGBUILDS/tree/master/eos-hwtool"
+
+[[packages]]
 name = "Firefox"
-desc = "A free and open-source web browser."
-url  = "https://www.mozilla.org/firefox/"
-
-[[packages]]
-name = "Pacman"
-desc = "The package manager for Arch and EndeavourOS."
-url  = "https://wiki.archlinux.org/title/Pacman"
-
-[[packages]]
-name = "Yay"
-desc = "An AUR helper that makes installing from the Arch User Repository straightforward."
-url  = "https://github.com/Jguer/yay"
+desc = "Fast, private and safe web browser."
+url  = "https://www.firefox.com"
 
 [[packages]]
 name = "FirewallD"
@@ -23,29 +23,44 @@ desc = "A firewall running the default public zone out of the box."
 url  = "https://firewalld.org/"
 
 [[packages]]
+name = "Glances"
+desc = "A cross-platform system monitoring tool written in Python."
+url  = "https://nicolargo.github.io/glances/"
+
+[[packages]]
+name = "Inxi"
+desc = "A full-featured CLI system information tool."
+url  = "https://smxi.org/docs/inxi.htm"
+
+[[packages]]
+name = "Mpv"
+desc = "A free, open source and cross-platform media player."
+url  = "https://mpv.io"
+
+[[packages]]
+name = "Pacman"
+desc = "The package manager for Arch and EndeavourOS."
+url  = "https://wiki.archlinux.org/title/Pacman"
+
+[[packages]]
 name = "Pipewire"
 desc = "A low-level multimedia framework for audio and video capture and playback, with low latency. Supports PulseAudio, JACK, ALSA and GStreamer."
 url  = "https://pipewire.org/"
 
 [[packages]]
-name = "EOS-hwtool"
-desc = "Our hardware management tool for handling VM and GPU drivers."
-url  = "https://github.com/endeavouros-team/PKGBUILDS"
-
-[[packages]]
-name = "Dracut"
-desc = "A flexible tool for building initramfs images. Convertible to mkinitcpio if you prefer."
-url  = "https://github.com/dracut-ng/dracut-ng"
-
-[[packages]]
-name = "Power-profile-daemon"
+name = "Power-profiles-daemon"
 desc = "Adjusts system behaviour to your power preference. Enabled by default."
 url  = "https://gitlab.freedesktop.org/upower/power-profiles-daemon"
 
 [[packages]]
-name = "Glances"
-desc = "A cross-platform system monitoring tool written in Python."
-url  = "https://nicolargo.github.io/glances/"
+name = "Welcome"
+desc = "Welcome greeter for EndeavourOS that helps you manage your system."
+url  = "https://github.com/endeavouros-team/welcome"
+
+[[packages]]
+name = "Yay"
+desc = "An AUR helper that makes installing from the Arch User Repository straightforward."
+url  = "https://github.com/Jguer/yay"
 
 [[bootloaders]]
 name = "systemd-boot"
