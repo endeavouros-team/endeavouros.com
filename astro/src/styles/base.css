@@ -219,6 +219,9 @@ code, kbd, pre { font-family: var(--font-mono); font-size: 0.9375em; }
   font-variant-numeric: tabular-nums;
 }
 .stat__label { color: var(--ink-2); font-size: 0.9375rem; }
+/* Decorative icon above each figure; inherits the accent colour per theme. */
+.stat__icon { display: block; width: 2.25rem; height: 2.25rem; margin: 0 auto 0.5rem;
+              color: var(--accent); opacity: 0.85; }
 
 /*
  * ---------- verification ----------
