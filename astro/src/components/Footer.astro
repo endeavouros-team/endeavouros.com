@@ -1,5 +1,6 @@
 ---
 import { siteData } from '../lib/site';
+import { footerIcons } from '../lib/footer-icons';
 const site = await siteData();
 ---
 <footer class="site-footer">
@@ -10,7 +11,15 @@ const site = await siteData();
           <h2>{col.heading}</h2>
           <ul>
             {col.links.map((l) => (
-              <li><a href={l.url} rel="noopener noreferrer">{l.name}</a></li>
+              <li><a href={l.url} rel="noopener noreferrer">
+                {l.icon && (() => {
+                  const ic = footerIcons[l.icon];
+                  // Decorative: the link text next to it already names the target.
+                  return ic.kind === 'fill'
+                    ? <svg class="site-footer__icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" set:html={ic.body} />
+                    : <svg class="site-footer__icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
+                           stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" set:html={ic.body} />;
+                })()}{l.name}</a></li>
             ))}
           </ul>
         </div>

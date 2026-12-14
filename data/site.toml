@@ -70,30 +70,38 @@ heading = "Project"
 [[footer.links]]
 name = "GitHub"
 url  = "https://github.com/endeavouros-team"
+icon = "github"
 [[footer.links]]
 name = "Wiki"
 url  = "https://discovery.endeavouros.com/"
+icon = "wiki"
 [[footer.links]]
 name = "Forum"
 url  = "https://forum.endeavouros.com/"
+icon = "forum"
 
 [[footer]]
 heading = "Community"
 [[footer.links]]
 name = "Telegram"
 url  = "https://t.me/endeavouros"
+icon = "telegram"
 [[footer.links]]
 name = "Mastodon"
 url  = "https://mastodon.social/@endeavouros"
+icon = "mastodon"
 [[footer.links]]
 name = "Bluesky"
 url  = "https://bsky.app/profile/endeavouros.com.web.brid.gy"
+icon = "bluesky"
 
 [[footer]]
 heading = "Support us"
 [[footer.links]]
 name = "Donate"
 url  = "https://opencollective.com/endeavouros"
+icon = "donate"
 [[footer.links]]
 name = "Merchandise"
 url  = "https://www.redbubble.com/people/EndeavourOS/shop"
+icon = "merch"

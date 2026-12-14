@@ -103,6 +103,7 @@ Identity, navigation and footer.
 | `nav[].cta` | Optional, default `false`. Renders as the highlighted button; only Download uses it |
 | `footer[].heading` | Required, the column heading |
 | `footer[].links[].name` / `.url` | Required. One `[[footer.links]]` stanza per link, at least one per column |
+| `footer[].links[].icon` | Optional. One of the keys in `astro/src/lib/footer-icons.ts` (`github`, `wiki`, `forum`, `telegram`, `mastodon`, `bluesky`, `donate`, `merch`); an unknown key fails the build |
 
 Nav and footer render in file order, so moving a stanza moves the item.
 
