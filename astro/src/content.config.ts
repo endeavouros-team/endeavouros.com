@@ -1,6 +1,7 @@
 import { defineCollection, z } from 'astro:content';
 import { file, glob } from 'astro/loaders';
 import { parse as parseToml } from 'smol-toml';
+import { footerIconNames } from './lib/footer-icons';
 
 /**
  * The shared ../data directory is the single source of truth: the file() loader
@@ -123,7 +124,7 @@ const site = defineCollection({
     nav: z.array(navItem).min(1),
     footer: z.array(z.object({
       heading: z.string(),
-      links: z.array(z.object({ name: z.string(), url: z.string().url() })).min(1),
+      links: z.array(z.object({ name: z.string(), url: z.string().url(), icon: z.enum(footerIconNames).optional() })).min(1),
     })).min(1),
   })
     .superRefine((s, ctx) => {
