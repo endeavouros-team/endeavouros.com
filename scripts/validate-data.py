@@ -273,6 +273,43 @@ def check_packages(doc: dict) -> None:
             fail(f"packages.toml[{i}]", "needs both name and desc")
     if len(doc.get("bootloaders", [])) < 2:
         fail("packages.toml", "expected at least two bootloader options")
+    for i, b in enumerate(doc.get("bootloaders", [])):
+        if b.get("image"):
+            check_screenshot(f"packages.toml bootloaders[{i}]", b["image"])
+            if not b.get("alt"):
+                fail(f"packages.toml bootloaders[{i}]", "an image needs alt text")
+
+
+# Screenshots are named in data/ by file name and resolved by the Astro build
+# from this directory. Checked here too so a typo is reported with the data file
+# that holds it rather than as a stack trace from the build.
+SHOTS = DATA.parent / "astro" / "src" / "assets" / "screenshots"
+
+
+def check_screenshot(where: str, name: str) -> None:
+    if not (SHOTS / name).is_file():
+        fail(where, f"screenshot {name!r} not found in astro/src/assets/screenshots/")
+
+
+def check_desktops(doc: dict) -> int:
+    desktops = doc.get("desktops", [])
+    if not desktops:
+        fail("desktops.toml", "no [[desktops]] entries")
+    if len(desktops) > 8:
+        fail("desktops.toml", f"{len(desktops)} entries; the CSS switcher supports 8")
+    seen = set()
+    for i, d in enumerate(desktops):
+        where = f"desktops.toml[{i}] {d.get('name', '?')!r}"
+        for key in ("id", "name", "dark", "alt"):
+            if not d.get(key):
+                fail(where, f"missing {key!r}")
+        if d.get("id") in seen:
+            fail(where, f"duplicate id {d['id']!r}")
+        seen.add(d.get("id"))
+        for key in ("dark", "light"):
+            if d.get(key):
+                check_screenshot(where, d[key])
+    return len(desktops)
 
 
 def main() -> int:
@@ -283,6 +320,7 @@ def main() -> int:
     check_site(load("site.toml"))
     check_packages(load("packages.toml"))
     devices = check_arm(load("arm-images.toml"))
+    desktops = check_desktops(load("desktops.toml"))
 
     if problems:
         print(f"\n  {len(problems)} problem(s) in data/\n", file=sys.stderr)
@@ -293,7 +331,7 @@ def main() -> int:
 
     n = len(mirrors.get("mirrors", []))
     print(
-        f"  data ok — {n} mirrors, {n * 3} composed URLs, {devices} ARM devices, "
+        f"  data ok — {n} mirrors, {n * 3} composed URLs, {devices} ARM devices, {desktops} desktops, "
         "checksum and fingerprint well-formed"
     )
     return 0

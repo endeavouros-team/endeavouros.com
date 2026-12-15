@@ -1,5 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import { screenshot } from '../lib/screenshots';
 const bootloaders = (await getCollection('bootloaders'))
   .map((e) => e.data)
   .sort((a, b) => a.order - b.order);
@@ -9,7 +11,13 @@ const bootloaders = (await getCollection('bootloaders'))
     <h2>Choose your bootloader</h2>
     <div class="grid">
       {bootloaders.map((b) => (
-        <div class="card"><h3>{b.name}</h3><p>{b.desc}</p></div>
+        <div class="card">
+          {b.image && (
+            <Image src={screenshot(b.image)} alt={b.alt!} class="card__shot"
+                   widths={[480, 960]} sizes="(min-width: 48rem) 36rem, 100vw" />
+          )}
+          <h3>{b.name}</h3><p>{b.desc}</p>
+        </div>
       ))}
     </div>
     <p class="lede">

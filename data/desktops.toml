@@ -1,0 +1,56 @@
+# Desktop screenshots shown on the homepage, in display order. The first entry
+# is the one selected on page load.
+#
+# `dark` and `light` are file names in astro/src/assets/screenshots/. `light` is
+# optional: with it, the screenshot follows the site's light/dark theme; without
+# it, `dark` is shown in both. Screenshots are 16:9, ideally 1920x1080 or larger.
+# A name with no matching file fails the build.
+
+[[desktops]]
+id    = "plasma"
+name  = "KDE Plasma"
+dark  = "desktop-plasma-dark.png"
+light = "desktop-plasma-light.png"
+alt   = "The KDE Plasma desktop on EndeavourOS with the Triton wallpaper, a Dolphin file manager window and a Konsole terminal running Glances."
+
+[[desktops]]
+id    = "gnome"
+name  = "GNOME"
+dark  = "desktop-gnome-dark.png"
+light = "desktop-gnome-light.png"
+alt   = "The GNOME desktop on EndeavourOS in the Activities overview, with a Files window and a terminal running Glances."
+
+[[desktops]]
+id    = "xfce"
+name  = "Xfce"
+dark  = "desktop-xfce4-dark.png"
+light = "desktop-xfce4-light.png"
+alt   = "The Xfce desktop on EndeavourOS with the Triton wallpaper, a Thunar file manager window and a terminal running Glances."
+
+[[desktops]]
+id    = "cinnamon"
+name  = "Cinnamon"
+dark  = "desktop-cinnamon-dark.png"
+light = "desktop-cinnamon-light.png"
+alt   = "The Cinnamon desktop on EndeavourOS with the Triton wallpaper, a Nemo file manager window and a terminal running Glances."
+
+[[desktops]]
+id    = "cosmic"
+name  = "COSMIC"
+dark  = "desktop-cosmic-dark.png"
+light = "desktop-cosmic-light.png"
+alt   = "The COSMIC desktop on EndeavourOS with the Triton wallpaper, a COSMIC Files window and a terminal running Glances."
+
+[[desktops]]
+id    = "lxqt"
+name  = "LXQt"
+dark  = "desktop-lxqt-dark.png"
+light = "desktop-lxqt-light.png"
+alt   = "The LXQt desktop on EndeavourOS with the Triton wallpaper, a PCManFM-Qt file manager window and a QTerminal running Glances."
+
+[[desktops]]
+id    = "sway"
+name  = "sway"
+dark  = "desktop-sway-dark.png"
+light = "desktop-sway-light.png"
+alt   = "The sway tiling window manager on EndeavourOS with the Triton wallpaper, a full-screen terminal running Glances and the Rofi app launcher open."
