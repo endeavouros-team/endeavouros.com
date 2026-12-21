@@ -1,0 +1,337 @@
+---
+import Base from '../layouts/Base.astro';
+import { siteData } from '../lib/site';
+const site = await siteData();
+
+// One entry per role. The page renders an overview grid and a full section
+// for each mission from this list, so adding or editing a role happens here only.
+interface Repo { name: string; href: string; note?: string }
+interface Mission {
+  id: string;
+  title: string;
+  tag?: string;
+  summary: string;
+  intro: string;
+  tasks: string[];
+  fit: string[];
+  ground: string;
+  repos?: Repo[];
+  linksLabel?: string;
+  icon: string;
+}
+
+const gh = 'https://github.com/endeavouros-team';
+
+// Inline SVG icons (24x24, stroke-based, currentColor) in the same style as the
+// system requirements and header icons, so no icon package is needed.
+// The rocket path follows Lucide (ISC license, lucide.dev).
+const icons = {
+  support: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="m4.93 4.93 4.24 4.24M14.83 9.17l4.24-4.24M14.83 14.83l4.24 4.24M9.17 14.83l-4.24 4.24"/>',
+  web: '<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20a15 15 0 0 1 0-20"/>',
+  ci: '<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>',
+  installer: '<path d="M12 3v10"/><path d="m8 9 4 4 4-4"/><rect x="3" y="15" width="18" height="6" rx="2"/><path d="M7 18h.01"/>',
+  hardware: '<rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
+  // Life on board: coffee (someone is always awake), code in a speech bubble,
+  // a bright idea and a heart. Lightbulb and heart paths follow Lucide.
+  coffee: '<path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M6 2c-.5 1 .5 1.5 0 3M10 2c-.5 1 .5 1.5 0 3M14 2c-.5 1 .5 1.5 0 3"/>',
+  chat: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="m9 7.5-2 2 2 2M15 7.5l2 2-2 2M13 7l-2 5"/>',
+  idea: '<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6M10 22h4"/><path d="M2 3l1.5 1.5M22 3l-1.5 1.5M1 9h1.5M21.5 9H23"/>',
+  heart: '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+  // Card icons in every mission: a task list, and a puzzle piece for "you'll fit".
+  todo: '<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4M12 16h4M8 11h.01M8 16h.01"/>',
+  fit: '<path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.404 2.404 0 0 1-1.705.707 2.402 2.402 0 0 1-1.704-.706l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568A2.402 2.402 0 0 1 1.998 12c0-.617.236-1.234.706-1.704L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525A2.402 2.402 0 0 1 12 1.998c.617 0 1.234.236 1.704.706l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.02Z"/>',
+  tools: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M7 6.5h.01M10 6.5h.01"/><path d="m12 11.5 1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z"/>',
+};
+
+const life = [
+  { icon: 'coffee', title: 'A team across time zones',
+    text: 'Someone is always awake, and you learn to hand work over instead of waiting for it.' },
+  { icon: 'chat', title: 'Many languages, in both senses',
+    text: 'Bash, Python, C++, JavaScript and more, written by people from different countries and cultures.' },
+  { icon: 'idea', title: 'Open minds',
+    text: 'New ideas and changes are welcome. We discuss them, try them, break them and keep what works.' },
+  { icon: 'heart', title: 'More than code',
+    text: 'Writing, design, testing, helping users and simply getting along matter just as much.' },
+] as const;
+
+const missions: Mission[] = [
+  {
+    id: 'support',
+    icon: icons.support,
+    title: 'Support and bug triage',
+    tag: 'entry level',
+    summary: 'Help users on the forum, in chat and on GitHub, and turn real bugs into clean reports.',
+    intro:
+      "You're mission control for our users. You're around on the forum, in chat and on GitHub, help people when something goes wrong, and make sure real bugs reach the developers in good shape.",
+    tasks: [
+      'Be present on the forum, in chat and on GitHub, and help users with their problems',
+      'Ask for the right logs and information, and read them to find where things broke',
+      'Reproduce problems in a VM and tell user errors apart from real bugs',
+      'Turn real bugs into clean, reproducible reports for the dev team',
+      'Help set up and run a proper bug tracking system, so reports stop getting lost between forum, chat and GitHub',
+    ],
+    fit: [
+      'Use Arch or EndeavourOS and are comfortable in a terminal',
+      "Can set up a VM and don't mind installing the same system ten times",
+      'Like solving puzzles and explaining things to people',
+    ],
+    ground: 'this is the best way into the team. Many of the deeper roles below grow from here.',
+    linksLabel: 'Where to start',
+    repos: [
+      { name: 'Installation forum', href: 'https://forum.endeavouros.com/c/general-system/endeavouros-installation' },
+      { name: 'ISO issues', href: `${gh}/EndeavourOS-ISO/issues` },
+      { name: 'Calamares issues', href: `${gh}/calamares/issues` },
+    ],
+  },
+  {
+    id: 'web',
+    icon: icons.web,
+    title: 'Website and wiki',
+    summary: 'Keep endeavouros.com and the Discovery wiki good-looking, current and easy to navigate.',
+    intro:
+      'The website and wiki are the first thing new users see. They need to look good, stay current and make answers easy to find.',
+    tasks: [
+      'Maintain and improve the website and wiki',
+      'Design layouts, graphics and illustrations',
+      'Structure and update documentation, so users find what they need fast',
+      'Keep the sites in step with new releases and project changes',
+    ],
+    fit: [
+      'Know HTML, CSS and some JavaScript; Astro or Starlight experience is a plus',
+      'Have an eye for how to present content the best, or simply are fluent in working with Git based content',
+      'Enjoy making technical information easy to read',
+    ],
+    ground: 'no Arch or installer knowledge needed. The sites run on Astro, but solid web skills matter more than any one framework.',
+    repos: [
+      { name: 'endeavouros.com', href: `${gh}/endeavouros.com`, note: 'website' },
+      { name: 'discovery.endeavouros.com', href: `${gh}/discovery.endeavouros.com`, note: 'wiki' },
+    ],
+  },
+  {
+    id: 'ci',
+    icon: icons.ci,
+    title: 'CI and build automation',
+    summary: 'Keep the build and release pipeline for the ISO and packages running, and automatic.',
+    intro:
+      'Every ISO and package has to be built, tested and shipped. Your mission: keep that launch sequence running smoothly, and as automatic as possible.',
+    tasks: [
+      'Build and maintain CI pipelines for the ISO and our packages',
+      'Automate testing and deployment to servers and mirrors',
+      'Look after the build infrastructure and runners',
+      'Keep the pipeline simple enough that anyone on the team can use it',
+    ],
+    fit: [
+      'Have worked with CI systems like GitHub Actions, plus Docker and self-hosted runners',
+      'Are comfortable with Linux servers and shell scripting',
+      'Know archiso and makepkg, or are happy to learn them',
+    ],
+    ground: 'this role makes every other mission easier. Less time building by hand means more time improving the distro.',
+    repos: [
+      { name: 'EndeavourOS-ISO', href: `${gh}/EndeavourOS-ISO` },
+      { name: 'iso-autobuild', href: `${gh}/iso-autobuild`, note: 'build automation' },
+    ],
+  },
+  {
+    id: 'installer',
+    icon: icons.installer,
+    title: 'ISO, live session and installer',
+    summary: 'Build the ISO, its live environment and the installer that brings EndeavourOS to the disk.',
+    intro:
+      'This is the cockpit: the ISO itself, the live environment users boot into, and the Calamares installer that brings EndeavourOS to their disk.',
+    tasks: [
+      'Maintain the ISO: its package list, archiso configuration and boot setup',
+      'Develop and maintain the live session and its defaults',
+      'Maintain our Calamares setup: modules, configuration, theming and bug fixes',
+      'Keep the installer in step with upstream Calamares and changes in Arch',
+      'Integrate the desktop environments and setups users can choose at install time',
+    ],
+    fit: [
+      'Know your way around Arch, systemd and Wayland sessions',
+      'Write Python and shell; Qt/C++ is a plus',
+      "Don't panic when something only breaks as root, on the third boot, on one GPU",
+    ],
+    ground: 'this is our core developer role. Most people get here through Mission 1.',
+    repos: [
+      { name: 'calamares', href: `${gh}/calamares`, note: 'installer' },
+      { name: 'EndeavourOS-ISO', href: `${gh}/EndeavourOS-ISO`, note: 'ISO and live session' },
+    ],
+  },
+  {
+    id: 'hardware',
+    icon: icons.hardware,
+    title: 'Hardware support and drivers',
+    summary: 'Make one ISO boot on as much hardware as possible, from new GPUs to legacy cards.',
+    intro:
+      'One ISO has to boot on as much hardware as possible, from the newest GPU to old legacy cards. This mission keeps it that way.',
+    tasks: [
+      'Follow upstream driver changes and how Arch Linux packages them',
+      'Maintain the hardware detection and boot options that pick the right drivers',
+      'Test on real hardware and fix what breaks',
+    ],
+    fit: [
+      'Know Arch packaging, kernel modules and the boot process',
+      'Have a range of hardware to test on, older GPUs especially',
+      'Have the patience to track upstream and test, test, test',
+    ],
+    ground:
+      'Nvidia drivers are the biggest part of this work, and we work closely with upstream Arch packaging. Not ready for the deep end? Testing the ISO on your hardware is already a big help.',
+    repos: [{ name: 'EndeavourOS-ISO', href: `${gh}/EndeavourOS-ISO` }],
+  },
+  {
+    id: 'tools',
+    icon: icons.tools,
+    title: 'Tools and apps',
+    summary: 'Build the next generation of the Welcome app and our other GUI tools.',
+    intro:
+      'The Welcome app and our other helper and system management tools are the friendly faces of EndeavourOS. They greet new users, help with first steps and handle everyday tasks. Your mission: fix them, enhance them and build their next generation.',
+    tasks: [
+      'Maintain and improve the Welcome app and our other graphical tools',
+      'Help choose a modern, Wayland-ready toolkit to replace our current yad-based setup',
+      'Rebuild the tools so they look at home on every desktop we support',
+      'Keep them simple, reliable and easy to translate',
+    ],
+    fit: [
+      'Have built desktop apps on Linux, with GTK, Qt or a similar toolkit',
+      "Write Python, shell or another language you'd like to bring to the table",
+      'Care about clean, friendly interfaces',
+    ],
+    ground: "the new toolset isn't decided yet, so you'll have a real say in it. Currently it's mainly YAD and scripts.",
+    repos: [
+      { name: 'welcome', href: `${gh}/welcome`, note: 'main app' },
+      { name: 'PKGBUILDS', href: `${gh}/PKGBUILDS`, note: 'other tools and apps' },
+    ],
+  },
+];
+---
+<Base
+  title={`Join the crew — ${site.name}`}
+  description="EndeavourOS is looking for new crew members: support, web, CI, installer, hardware and tools. Pick a mission and come aboard."
+>
+  <section class="section">
+    <div class="container stack">
+      <h1>Join the EndeavourOS crew</h1>
+      <p class="lede">
+        EndeavourOS is looking for new crew members, and you don't have to be able to fly the
+        whole ship to come aboard.
+      </p>
+      <p>
+        We're a small volunteer team behind an Arch-based distro with one of the friendliest
+        communities in the Linux galaxy. Get It, Break It, Love It isn't just our motto, it's how
+        we work. Below are our missions. Pick the one that fits you, start small,
+        and grow from there. Every role comes with onboarding from the people who built the thing.
+      </p>
+      <ul class="grid mission-grid">
+        {missions.map((m, i) => (
+          <li class="card">
+            <svg class="mission-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
+                 stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={m.icon} />
+            <p class="mission-label">Mission {i + 1}{m.tag && ` · ${m.tag}`}</p>
+            <h2><a href={`#${m.id}`}>{m.title}</a></h2>
+            <p>{m.summary}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  {missions.map((m, i) => (
+    <section class={i % 2 === 0 ? 'section section--sunken' : 'section'} id={m.id}>
+      <div class="container stack">
+        <p class="mission-label">Mission {i + 1}{m.tag && ` · ${m.tag}`}</p>
+        <h2>{m.title}</h2>
+        <p class="lede">{m.intro}</p>
+        <div class="grid">
+          <div class="card">
+            <svg class="mission-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
+                 stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={icons.todo} />
+            <h3>What you'll do</h3>
+            <ul>{m.tasks.map((t) => <li>{t}</li>)}</ul>
+          </div>
+          <div class="card">
+            <svg class="mission-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
+                 stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={icons.fit} />
+            <h3>You'll fit if you</h3>
+            <ul>{m.fit.map((f) => <li>{f}</li>)}</ul>
+          </div>
+        </div>
+        <div class="callout">
+          <p><strong>Worth knowing:</strong> {m.ground}</p>
+        </div>
+        {m.repos && (
+          <p>
+            <strong>{m.linksLabel ?? (m.repos.length > 1 ? 'Repos' : 'Repo')}:</strong>{' '}
+            {m.repos.map((r, j) => (
+              <>
+                {j > 0 && ' · '}
+                <a href={r.href} rel="noopener noreferrer">{r.name}</a>
+                {r.note && ` (${r.note})`}
+              </>
+            ))}
+          </p>
+        )}
+      </div>
+    </section>
+  ))}
+
+  <section class={missions.length % 2 === 0 ? 'section section--sunken' : 'section'} id="life-on-board">
+    <div class="container stack">
+      <h2>Life on board</h2>
+      <p>
+        Joining the crew is not a 24/7 commitment. Everyone here has a job, a family and a life
+        outside EndeavourOS, and that's exactly how it should be. Give the time you can spare, and
+        nobody will count your hours.
+      </p>
+      <p>What you get in return is a crash course in working with people from all over the planet:</p>
+      <ul class="grid life-grid">
+        {life.map((l) => (
+          <li class="card">
+            <svg class="mission-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
+                 stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={icons[l.icon]} />
+            <h3>{l.title}</h3>
+            <p>{l.text}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="lede">
+        EndeavourOS is a Linux distro, but it's also a huge social laboratory. You'll learn as much
+        about people as about software.
+      </p>
+    </div>
+  </section>
+
+  <section class={missions.length % 2 === 0 ? 'section' : 'section section--sunken'} id="come-aboard">
+    <div class="container stack">
+      <h2>How to come aboard</h2>
+      <p>You don't need to tick every box. Curiosity and reliability count more than a perfect skill list.</p>
+      <ol>
+        <li>Pick the mission that sounds like you.</li>
+        <li>
+          Say hi on the <a href="https://forum.endeavouros.com/" rel="noopener noreferrer">EndeavourOS forum</a>{' '}
+          or in our <a href="https://t.me/endeavouros" rel="noopener noreferrer">Telegram group</a>, where
+          the team is always within reach and will pass you on to the right people. You can also
+          contact us through our <a href="/contact/">contact page</a>. Tell us which mission you'd
+          like and a bit about yourself.
+        </li>
+        <li>We'll give you a first small task and someone to show you around.</li>
+      </ol>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* Decorative icon on the overview cards; inherits the accent colour per theme. */
+  .mission-icon { display: block; width: 2rem; height: 2rem; margin-block-end: 0.6rem;
+                  color: var(--accent); opacity: 0.85; }
+  /* Small "Mission N" line above each mission title, instead of "Mission N: Title". */
+  .mission-label { font-size: 0.8125rem; font-weight: 600; text-transform: uppercase;
+                   letter-spacing: 0.08em; color: var(--ink-3); }
+  .mission-label + h2 { margin-block-start: 0.25rem; }
+  /* Six missions: 3 per row on wide screens, 2 on medium, 1 on phones, so rows stay even. */
+  .mission-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 60rem) { .mission-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 36rem) { .mission-grid { grid-template-columns: 1fr; } }
+  /* Four life-on-board cards: 4 per row, 2 on medium screens, 1 on phones. */
+  .life-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  @media (max-width: 60rem) { .life-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 36rem) { .life-grid { grid-template-columns: 1fr; } }
+</style>

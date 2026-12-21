@@ -2,6 +2,7 @@ import { defineCollection, z } from 'astro:content';
 import { file, glob } from 'astro/loaders';
 import { parse as parseToml } from 'smol-toml';
 import { footerIconNames } from './lib/footer-icons';
+import { packageIconNames } from './lib/package-icons';
 
 /**
  * The shared ../data directory is the single source of truth: the file() loader
@@ -172,6 +173,7 @@ const packages = defineCollection({
     name: z.string(),
     desc: z.string(),
     url: z.string().url().optional(),
+    icon: z.enum(packageIconNames).optional(),
   }),
 });
 
