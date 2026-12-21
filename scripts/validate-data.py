@@ -217,6 +217,11 @@ def check_site(doc: dict) -> None:
         fail("site.toml", "no https://forum. link in nav or footer — news post footers need one")
 
 
+# Device photos are named in arm-images.toml by file name and resolved by the
+# Astro build from this directory.
+ARM_PHOTOS = DATA.parent / "astro" / "src" / "assets" / "arm"
+
+
 def check_arm(doc: dict) -> int:
     """The ARM images, held to the same composition rule as the mirrors.
 
@@ -261,6 +266,17 @@ def check_arm(doc: dict) -> int:
 
         if "server" in d and not isinstance(d["server"], bool):
             fail(where, f"server must be true or false, got {d['server']!r}")
+
+        if d.get("kind", "board") not in ("board", "laptop", "server"):
+            fail(where, f"kind must be board, laptop or server, got {d['kind']!r}")
+        specs = d.get("specs", [])
+        if not isinstance(specs, list) or not 2 <= len(specs) <= 4:
+            fail(where, "specs must be a list of 2 to 4 short lines")
+        if d.get("photo"):
+            if not (ARM_PHOTOS / d["photo"]).is_file():
+                fail(where, f"photo {d['photo']!r} not found in astro/src/assets/arm/")
+            if not d.get("photoAlt"):
+                fail(where, "a photo needs photoAlt")
 
     return len(devices)
 

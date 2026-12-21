@@ -8,6 +8,12 @@
 # The upstream releases are tagged `-latest`, so these URLs stay correct across
 # image rebuilds and this file only changes when a device is added or dropped.
 # `make arm` HEADs every composed URL and is what proves that.
+#
+# Each device is shown as a tile on /endeavouros-arm/:
+#   kind     board | laptop | server; picks the icon shown while there is no photo
+#   specs    2 to 4 short hardware lines, shown as a list
+#   photo    optional file name in astro/src/assets/arm/, shown instead of the icon
+#   photoAlt required with `photo`, describes the photo
 
 base = "https://github.com/endeavouros-arm/images/releases/download"
 
@@ -19,24 +25,48 @@ id    = "rpi-4b"
 name  = "Raspberry Pi 4b"
 tag   = "rpi-4b-image"
 image = "enosLinuxARM-rpi4-latest.img.xz"
+kind  = "board"
+specs = [
+  "Broadcom BCM2711, 4× Cortex-A72",
+  "1 to 8 GB LPDDR4 RAM",
+  "Boots from micro SD or USB SSD",
+]
 
 [[devices]]
 id    = "rpi-5b"
 name  = "Raspberry Pi 5b"
 tag   = "rpi-5b-image"
 image = "enosLinuxARM-rpi5-latest.img.xz"
+kind  = "board"
+specs = [
+  "Broadcom BCM2712, 4× Cortex-A76",
+  "Up to 16 GB LPDDR4X RAM",
+  "Boots from micro SD or USB SSD",
+]
 
 [[devices]]
 id    = "odroid-n2"
 name  = "Odroid N2"
 tag   = "odroid-n2-image"
 image = "enosLinuxARM-odroid-n2-latest.img.xz"
+kind  = "board"
+specs = [
+  "Amlogic S922X, 4× Cortex-A73 + 2× Cortex-A53",
+  "2 or 4 GB DDR4 RAM",
+  "Boots from micro SD or eMMC",
+]
 
 [[devices]]
 id    = "pinebook-pro"
 name  = "PineBook Pro"
 tag   = "pinebook-pro-image"
 image = "enosLinuxARM-pbp-latest.img.xz"
+kind  = "laptop"
+specs = [
+  "Rockchip RK3399, 2× Cortex-A72 + 4× Cortex-A53",
+  "4 GB LPDDR4 RAM",
+  "14.1-inch 1080p IPS display",
+]
 
 # The two headless server images install the same way as the desktop ones, but
 # onto a micro SD card only. Grouped by `server = true` rather than by a
@@ -48,6 +78,12 @@ name   = "Headless server, Raspberry Pi 4b & 5b"
 tag    = "server-rpi-image"
 image  = "enosLinuxARM-server-rpi-latest.img.xz"
 server = true
+kind  = "server"
+specs = [
+  "For Raspberry Pi 4b and 5b",
+  "Installs to a micro SD card",
+  "Optional USB 3 SSD as data drive",
+]
 
 [[devices]]
 id     = "server-odroid-n2"
@@ -55,3 +91,9 @@ name   = "Headless server, Odroid N2"
 tag    = "server-odroid-n2-image"
 image  = "enosLinuxARM-server-odroid-n2-latest.img.xz"
 server = true
+kind  = "server"
+specs = [
+  "For Odroid N2",
+  "Installs to a micro SD card",
+  "Optional USB 3 SSD as data drive",
+]

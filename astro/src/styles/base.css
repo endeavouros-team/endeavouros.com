@@ -654,6 +654,32 @@ table.mirrors { width: 100%; border-collapse: collapse; }
  * own content, so the device column lands in a different place in each and the
  * pair reads as misaligned. One shared grid for both.
  */
+/*
+ * ---------- ARM device tiles ----------
+ * One tile per device on /endeavouros-arm/. The media area has a fixed ratio so
+ * tiles with a photo and tiles with the stand-in icon line up in the same row.
+ */
+.arm-grid { grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr)); }
+.arm-tile { display: flex; flex-direction: column; gap: 0.75rem; }
+.arm-tile h3 { margin: 0; }
+.arm-tile__media {
+  aspect-ratio: 16 / 10; display: grid; place-items: center; overflow: hidden;
+  border-radius: calc(var(--radius) - 0.25rem); border: 1px solid var(--rule);
+  background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--accent-fill) 18%, transparent), transparent 70%);
+}
+.arm-tile__photo { width: 100%; height: 100%; object-fit: cover; }
+.arm-tile__icon { width: 55%; height: auto; color: var(--accent); opacity: 0.9; }
+.arm-tile__specs { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.3rem;
+                   color: var(--ink-2); font-size: 0.9375rem; }
+.arm-tile__specs li { padding-inline-start: 1rem; position: relative; }
+.arm-tile__specs li::before { content: ""; position: absolute; inset-inline-start: 0; top: 0.6em;
+                              width: 0.35rem; height: 0.35rem; border-radius: 50%; background: var(--accent); }
+/* The file name takes the free space above it, which pushes it and the buttons
+ * to the bottom so the buttons line up across a row of tiles. */
+.card .arm-tile__file { margin-block-start: auto; font-family: var(--font-mono); font-size: 0.75rem;
+                        color: var(--ink-3); overflow-wrap: anywhere; }
+.arm-tile__actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
 .mirrors--arm { table-layout: fixed; }
 .mirrors--arm th:first-child { width: 34%; }
 .mirrors--arm td:last-child, .mirrors--arm th:last-child { width: 6.5rem; }

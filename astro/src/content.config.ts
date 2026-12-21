@@ -161,7 +161,12 @@ const arm = defineCollection({
       tag: z.string().min(2),
       image: z.string().regex(/\.img\.xz$/, 'image must be an .img.xz filename'),
       server: z.boolean().default(false),
-    })).min(1),
+      kind: z.enum(['board', 'laptop', 'server']).default('board'),
+      specs: z.array(z.string().min(2)).min(2).max(4),
+      photo: z.string().regex(/^[a-z0-9][a-z0-9-]*\.(png|jpe?g|webp)$/,
+        'a file name in astro/src/assets/arm/, lowercase, e.g. rpi-5b.jpg').optional(),
+      photoAlt: z.string().min(1).optional(),
+    }).refine((d) => !d.photo || d.photoAlt, { message: 'a device with a photo needs photoAlt' })).min(1),
   }),
 });
 

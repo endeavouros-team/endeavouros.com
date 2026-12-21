@@ -1,0 +1,45 @@
+---
+import { Image } from 'astro:assets';
+import { armPhoto } from '../lib/arm-photos';
+
+interface Props {
+  device: {
+    id: string; name: string; image: string; img: string; sha512: string;
+    kind: 'board' | 'laptop' | 'server'; specs: string[];
+    photo?: string; photoAlt?: string;
+  };
+}
+const { device: d } = Astro.props;
+
+// Stand-in artwork until a device has a photo: 64x40 stroke icons in the same
+// style as the other inline icons on the site.
+const icons = {
+  board: '<rect x="6" y="4" width="52" height="32" rx="3"/><rect x="24" y="12" width="14" height="14" rx="1.5"/><path d="M27 12V9M31 12V9M35 12V9M27 29v-3M31 29v-3M35 29v-3M24 16h-3M24 22h-3M41 16h-3M41 22h-3"/><path d="M10 8h8M10 32h4M50 10v6M50 24v6"/><circle cx="10" cy="20" r="1.5"/>',
+  laptop: '<rect x="12" y="4" width="40" height="26" rx="2.5"/><rect x="16" y="8" width="32" height="18" rx="1"/><path d="M4 34h56l-3 3H7z"/><path d="M28 34h8"/>',
+  server: '<rect x="8" y="4" width="48" height="10" rx="2"/><rect x="8" y="16" width="48" height="10" rx="2"/><rect x="8" y="28" width="48" height="8" rx="2"/><path d="M14 9h.01M14 21h.01M14 32h.01M38 9h12M38 21h12M38 32h12"/>',
+};
+---
+<li class="card arm-tile">
+  <div class="arm-tile__media">
+    {d.photo ? (
+      <Image src={armPhoto(d.photo)} alt={d.photoAlt!} widths={[320, 640]}
+             sizes="(min-width: 48rem) 20rem, 100vw" class="arm-tile__photo" />
+    ) : (
+      <svg class="arm-tile__icon" viewBox="0 0 64 40" aria-hidden="true" fill="none" stroke="currentColor"
+           stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" set:html={icons[d.kind]} />
+    )}
+  </div>
+  <h3>{d.name}</h3>
+  <ul class="arm-tile__specs">
+    {d.specs.map((s) => <li>{s}</li>)}
+  </ul>
+  <p class="arm-tile__file">{d.image}</p>
+  <div class="arm-tile__actions">
+    <a class="btn btn--primary" href={d.img} rel="noopener noreferrer">
+      Download<span class="sr-only"> the {d.name} image</span>
+    </a>
+    <a class="btn btn--ghost" href={d.sha512} rel="noopener noreferrer">
+      sha512<span class="sr-only"> checksum for {d.name}</span>
+    </a>
+  </div>
+</li>

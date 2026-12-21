@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import { armImages, siteData } from '../lib/site';
+import ArmDeviceTile from '../components/ArmDeviceTile.astro';
+import { footerIcons } from '../lib/footer-icons';
 
 const site = await siteData();
 const { devices } = await armImages();
@@ -21,75 +23,34 @@ const checksumFile = devices[0].sha512.slice(devices[0].sha512.lastIndexOf('/') 
       <p class="lede">
         A community-driven release for ARM single-board computers and laptops.
       </p>
+      <div class="arm-links">
+        <a class="btn btn--ghost" href="https://github.com/endeavouros-arm" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" set:html={footerIcons.github.body} />
+          EndeavourOS ARM on GitHub
+        </a>
+        <a class="btn btn--ghost" href="https://forum.endeavouros.com/c/arm" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" set:html={footerIcons.forum.body} />
+          EndeavourOS ARM forum
+        </a>
+      </div>
     </div>
   </section>
 
   <section class="section section--sunken">
     <div class="container stack">
       <h2 id="images">Download ARM images</h2>
-      <table class="mirrors mirrors--arm">
-        <caption class="sr-only">
-          EndeavourOS ARM images by device. Each row links to the image and to its sha512
-          checksum.
-        </caption>
-        <thead>
-          <tr>
-            <th scope="col">Device</th>
-            <th scope="col">Image</th>
-            <th scope="col">Verify</th>
-          </tr>
-        </thead>
-        <tbody>
-          {desktop.map((d) => (
-            <tr>
-              <th scope="row" class="c-loc">{d.name}</th>
-              <td class="c-name">
-                <a href={d.img} rel="noopener noreferrer">
-                  {d.image}<span class="sr-only"> — download the {d.name} image</span>
-                </a>
-              </td>
-              <td class="c-verify">
-                <a href={d.sha512} rel="noopener noreferrer">
-                  sha512<span class="sr-only"> checksum for {d.name}</span>
-                </a>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <ul class="grid arm-grid" aria-label="EndeavourOS ARM images by device">
+        {desktop.map((d) => <ArmDeviceTile device={d} />)}
+      </ul>
 
       <h3 id="server-images">Headless server images</h3>
       <p>
         The server images install exactly as the desktop ones do, with one difference noted
         below: write them to a micro SD card only.
       </p>
-      <table class="mirrors mirrors--arm">
-        <caption class="sr-only">Headless server images by device.</caption>
-        <thead>
-          <tr>
-            <th scope="col">Device</th>
-            <th scope="col">Image</th>
-            <th scope="col">Verify</th>
-          </tr>
-        </thead>
-        <tbody>
-          {servers.map((d) => (
-            <tr>
-              <th scope="row" class="c-loc">{d.name}</th>
-              <td class="c-name">
-                <a href={d.img} rel="noopener noreferrer">
-                  {d.image}<span class="sr-only"> — download the {d.name} image</span>
-                </a>
-              </td>
-              <td class="c-verify">
-                <a href={d.sha512} rel="noopener noreferrer">
-                  sha512<span class="sr-only"> checksum for {d.name}</span>
-                </a>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <ul class="grid arm-grid" aria-label="Headless server images by device">
+        {servers.map((d) => <ArmDeviceTile device={d} />)}
+      </ul>
     </div>
   </section>
 
@@ -143,3 +104,10 @@ const checksumFile = devices[0].sha512.slice(devices[0].sha512.lastIndexOf('/') 
     </div>
   </section>
 </Base>
+
+<style>
+  /* Project links under the intro: source on GitHub, help in the forum. */
+  .arm-links { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .arm-links svg { width: 1.1em; height: 1.1em; flex: none; }
+  .arm-links .btn { gap: 0.5rem; }
+</style>

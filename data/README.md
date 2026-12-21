@@ -128,10 +128,14 @@ The EndeavourOS ARM images, one `[[devices]]` stanza per device.
 | `base` | Release-download root, https, no trailing slash |
 | `sha512Suffix` | Appended to `image` to build the checksum URL |
 | `devices[].id` | Lowercase alphanumeric and hyphens |
-| `devices[].name` | Shown in the Device column |
+| `devices[].name` | The tile heading |
 | `devices[].tag` | Upstream release tag |
 | `devices[].image` | Asset filename, must end `.img.xz` |
-| `devices[].server` | `true` for the headless images, which render in their own table |
+| `devices[].server` | `true` for the headless images, which render in their own group of tiles |
+| `devices[].kind` | `board`, `laptop` or `server`; the icon shown while there is no photo. Default `board` |
+| `devices[].specs` | 2 to 4 short hardware lines, shown as a list on the tile |
+| `devices[].photo` | Optional. File name in `astro/src/assets/arm/`, shown instead of the icon, cropped to 16:10 |
+| `devices[].photoAlt` | Required with `photo`, describes the photo |
 
 Same composition rule as `mirrors.toml`: no full URL is ever stored. The download
 and checksum URLs are built from `base` + `tag` + `image`, so a checksum link
