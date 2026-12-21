@@ -1,7 +1,20 @@
 ---
 import Base from '../layouts/Base.astro';
+import { Image } from 'astro:assets';
 import { siteData } from '../lib/site';
+import headerImg from '../assets/info/info-header.jpg';
 const site = await siteData();
+
+// Stroke icons (24x24, currentColor) in the style of the package and system
+// requirement icons; paths follow Lucide (ISC license, lucide.dev).
+const icons: Record<string, string> = {
+  rocket: '<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>',
+  image: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>',
+  mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
+  lock: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+  code: '<path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/>',
+  chip: '<rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
+};
 
 // The WordPress page was a bare list of six links with no indication of where
 // any of them led. Each card carries a line of description instead, so the hub
@@ -9,32 +22,38 @@ const site = await siteData();
 const cards = [
   {
     name: 'About us',
+    icon: 'rocket',
     href: '/about-us/',
     desc: 'How EndeavourOS started out of the Antergos community in 2019, and every notable release since.',
   },
   {
     name: 'Media and logos',
+    icon: 'image',
     href: '/media-images/',
     desc: 'Logos and screenshots for blogs, articles and videos, with the branding guidelines.',
   },
   {
     name: 'Contact',
+    icon: 'mail',
     href: '/contact/',
     desc: 'How to reach the team, and where to go instead for help with a running system.',
   },
   {
     name: 'Privacy policy',
+    icon: 'lock',
     href: '/privacy-policy/',
     desc: 'What we collect, how long we keep it, and what rights you have over it.',
   },
   {
     name: 'Development',
+    icon: 'code',
     href: 'https://endeavouros-team.github.io/EndeavourOS-Development/',
     desc: 'The development handbook: how the ISO is built and how to contribute to it.',
     external: true,
   },
   {
     name: 'ARM on GitHub',
+    icon: 'chip',
     href: 'https://github.com/endeavouros-arm',
     desc: 'Source and image releases for the ARM edition, including the issue tracker.',
     external: true,
@@ -52,14 +71,18 @@ const cards = [
         Background on the project, material you can use to write about it, and how to get in
         touch.
       </p>
+      <Image src={headerImg} alt="" widths={[640, 1152, 1920]} sizes="(min-width: 72rem) 72rem, 100vw"
+             loading="eager" class="info-header" />
     </div>
   </section>
 
   <section class="section section--sunken">
     <div class="container">
-      <ul class="grid">
+      <ul class="grid info-grid">
         {cards.map((c) => (
           <li class="card">
+            <svg class="info-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
+                 stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={icons[c.icon]} />
             <h2>
               <a href={c.href} {...(c.external ? { rel: 'noopener noreferrer' } : {})}>{c.name}</a>
             </h2>
@@ -70,3 +93,15 @@ const cards = [
     </div>
   </section>
 </Base>
+<style>
+  /* Six cards as 3x2 on wide screens, 2x3 on medium, one column on phones. */
+  .info-grid { grid-template-columns: 1fr; }
+  @media (min-width: 40rem) { .info-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 60rem) { .info-grid { grid-template-columns: repeat(3, 1fr); } }
+  /* Wide decorative banner under the title, cropped to 21:9 from a 16:9 wallpaper. */
+  .info-header { width: 100%; height: auto; aspect-ratio: 21 / 9; object-fit: cover; object-position: 50% 35%;
+                 border-radius: var(--radius); border: 1px solid var(--rule); box-shadow: var(--shadow); }
+  /* Decorative icon on each card; inherits the accent colour per theme. */
+  .info-icon { display: block; width: 2rem; height: 2rem; margin-block-end: 0.6rem;
+               color: var(--accent); opacity: 0.85; }
+</style>

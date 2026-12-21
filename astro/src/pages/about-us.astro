@@ -50,6 +50,20 @@ const milestones: { date: string; label: string; text: string }[] = [
   { date: '2026-05-01', label: '1 May 2026', text: 'Titan Neo, switching from SDDM to plasma-login-manager on KDE Plasma, with package and mirrorlist generation fixes.' },
   { date: '2026-08-28', label: '28 August 2026', text: 'Titan Nova, an update boost bridging the gap to the upcoming Triton release, which will run Wayland in the live environment.' },
 ];
+/**
+ * Release vs. project event, and major vs. point release, read off the text so
+ * the list above stays a plain list: a release row starts with its codename and
+ * a comma ("Apollo, ..."), a point release carries Neo, Nova or an R number.
+ */
+const RELEASE = /^([A-Z][a-z]+)((?: Neo| Nova(?: R\d)?| \d+\.\d+)?),/;
+const years = new Map<string, (typeof milestones[number] & { kind: 'major' | 'point' | 'event' })[]>();
+for (const m of milestones) {
+  const hit = m.text.match(RELEASE);
+  const kind = !hit ? 'event' : hit[2].trim() && !/^\d/.test(hit[2].trim()) ? 'point' : 'major';
+  const y = m.date.slice(0, 4);
+  if (!years.has(y)) years.set(y, []);
+  years.get(y)!.push({ ...m, kind });
+}
 ---
 <Base
   title={`About us — ${site.name}`}
@@ -62,12 +76,9 @@ const milestones: { date: string; label: string; text: string }[] = [
         EndeavourOS began with a community that refused to disband, and it is still the reason
         the distro exists.
       </p>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container stack post__body">
-      <Image src={heroImg} alt="" widths={[640, 1024]} sizes="(min-width: 60rem) 60rem, 100vw" />
+      <Image src={heroImg} alt="" widths={[640, 1024, 1440]} sizes="(min-width: 60rem) 60rem, 100vw"
+             loading="eager" class="about-cover" />
+      <div class="about post__body">
 
       <p>
         When the popular Arch-based distro Antergos ended its run in May 2019, it left a
@@ -82,8 +93,11 @@ const milestones: { date: string; label: string; text: string }[] = [
         a new forum, to creating a new distro with that community at its core.
       </p>
 
-      <Image src={antergosImg} alt="The Antergos logo — a blue rounded triangle with a white sail inside it — next to the antergos wordmark, on a dark blue wallpaper." widths={[640, 1024]} sizes="(min-width: 60rem) 60rem, 100vw" />
-      <Image src={wallImg} alt="" widths={[640, 1024]} sizes="(min-width: 60rem) 60rem, 100vw" />
+      <figure class="about-pair">
+        <Image src={antergosImg} alt="The Antergos logo — a blue rounded triangle with a white sail inside it — next to the antergos wordmark, on a dark blue wallpaper." widths={[480, 960]} sizes="(min-width: 45rem) 22rem, 100vw" />
+        <Image src={wallImg} alt="The early Endeavour wallpaper: the purple and orange EndeavourOS sail logo over blurred lights." widths={[480, 960]} sizes="(min-width: 45rem) 22rem, 100vw" />
+        <figcaption>From Antergos to Endeavour.</figcaption>
+      </figure>
 
       <p>
         In turning Endeavour into EndeavourOS, we deliberately travelled a different road than
@@ -103,7 +117,7 @@ const milestones: { date: string; label: string; text: string }[] = [
           src={firstSiteImg}
           alt="The first EndeavourOS website: a dark page headed “EndeavourOS”, with the purple and grey planet logo above a short introduction and a download link."
           widths={[640, 1024]}
-          sizes="(min-width: 60rem) 60rem, 100vw"
+          sizes="(min-width: 45rem) 45rem, 100vw"
         />
         <figcaption>First release, and a snapshot of the original website.</figcaption>
       </figure>
@@ -126,20 +140,28 @@ const milestones: { date: string; label: string; text: string }[] = [
         now-discontinued Discovery magazine, but we approached him about turning it into an
         official community-driven release instead.
       </p>
+      </div>
     </div>
   </section>
 
   <section class="section section--sunken">
     <div class="container stack">
       <h2 id="notable-releases">Notable releases</h2>
-      <ol class="timeline">
-        {milestones.map((m) => (
-          <li>
-            <time datetime={m.date}>{m.label}</time>
-            <p>{m.text}</p>
-          </li>
+      <div class="flightpath">
+        {[...years].map(([year, items]) => (
+          <section class="flightpath__year" aria-labelledby={`y${year}`}>
+            <h3 id={`y${year}`} class="flightpath__label">{year}</h3>
+            <ol class="flightpath__list">
+              {items.map((m) => (
+                <li class={`flightpath__item flightpath__item--${m.kind}`}>
+                  <time datetime={m.date}>{m.label}</time>
+                  <p>{m.text}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
         ))}
-      </ol>
+      </div>
       <p>
         The <a href="/news/">news archive</a> carries the full announcement for each release.
       </p>

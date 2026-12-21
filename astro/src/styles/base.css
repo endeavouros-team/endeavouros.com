@@ -22,6 +22,9 @@ body {
 
 img, svg { display: block; max-width: 100%; height: auto; }
 
+/* Keep in-page anchor targets clear of the sticky site header. */
+html { scroll-padding-block-start: 5rem; }
+
 a { color: var(--accent); text-underline-offset: 0.2em; }
 a:hover { color: var(--accent-hover); }
 
@@ -570,6 +573,44 @@ table.mirrors { width: 100%; border-collapse: collapse; }
   .timeline p { margin-block-start: 0; }
 }
 
+/*
+ * ---------- about us ----------
+ * Cover under the title, then a reading column at the width of a news post.
+ */
+.about-cover { width: 100%; max-width: 60rem; border-radius: var(--radius);
+               border: 1px solid var(--rule); box-shadow: var(--shadow); }
+.about { max-width: 45rem; margin-block-start: clamp(1.5rem, 4vw, 2.25rem); }
+.about-pair { display: grid; gap: 0.75rem; grid-template-columns: 1fr; }
+.about-pair img { width: 100%; height: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin: 0; }
+.about-pair figcaption { grid-column: 1 / -1; }
+@media (min-width: 36rem) { .about-pair { grid-template-columns: 1fr 1fr; } }
+/*
+ * ---------- flight path (about us timeline) ----------
+ * The releases as a trajectory: a vertical line with a node per entry, grouped
+ * by year. Major releases get a ringed node, point releases (Neo, Nova, R1...)
+ * a small one, project events a hollow one.
+ */
+.flightpath { max-width: 52rem; }
+.flightpath__year { display: grid; gap: 0.25rem 2rem; }
+.flightpath__label { margin: 0; font-size: clamp(1.5rem, 4vw, 2.25rem); color: var(--accent); line-height: 1; }
+.flightpath__list { list-style: none; margin: 0 0 2rem; padding: 0 0 0 1.75rem; position: relative; }
+.flightpath__list::before { content: ""; position: absolute; inset-block: 0.4rem 0; inset-inline-start: 0.45rem;
+  width: 2px; background: linear-gradient(var(--accent), color-mix(in srgb, var(--accent) 15%, transparent)); }
+.flightpath__item { position: relative; padding-block: 0.55rem; }
+.flightpath__item::before { content: ""; position: absolute; inset-inline-start: -1.75rem; top: 0.95rem;
+  width: 0.55rem; height: 0.55rem; margin-inline-start: 0.2rem; border-radius: 50%; background: var(--accent); }
+.flightpath__item--major::before { width: 0.95rem; height: 0.95rem; margin-inline-start: 0; top: 0.75rem;
+  background: var(--accent-fill); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 25%, transparent),
+  0 0 14px color-mix(in srgb, var(--accent) 60%, transparent); }
+.flightpath__item--event::before { background: var(--bg); border: 2px solid var(--accent); box-sizing: border-box; }
+.flightpath__item time { display: block; font-family: var(--font-display); color: var(--ink-3);
+  font-size: 0.8125rem; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; }
+.flightpath__item p { margin: 0.15rem 0 0; color: var(--ink-2); }
+.flightpath__item--major p { color: var(--ink); font-weight: 500; }
+@media (min-width: 44rem) {
+  .flightpath__year { grid-template-columns: 6rem 1fr; }
+  .flightpath__label { padding-block-start: 0.45rem; }
+}
 /*
  * ---------- media grid (press kit) ----------
  *
