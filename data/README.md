@@ -155,8 +155,27 @@ lives here so it can be corrected without touching the site's markup.
 | `packages[].url` | Optional. Upstream project page; must be a full URL |
 | `bootloaders[].name` | Required |
 | `bootloaders[].desc` | Required, one sentence on when to pick it |
+| `bootloaders[].image` | Optional. File name in `astro/src/assets/screenshots/`, shown cropped to 16:9 from the top |
+| `bootloaders[].alt` | Required with `image`, describes the screenshot |
 
 One `[[packages]]` stanza per package and one `[[bootloaders]]` stanza per
 option, both rendered in file order. `make check` requires at least one package
 and at least two bootloaders — a single option is not a choice, and the homepage
 presents it as one.
+
+## `desktops.toml`
+
+The desktop screenshots in the switcher under the homepage hero.
+
+| Field | Contract |
+|---|---|
+| `desktops[].id` | Required, lowercase and unique, used in element ids |
+| `desktops[].name` | Required, the tab label |
+| `desktops[].dark` | Required. File name in `astro/src/assets/screenshots/` |
+| `desktops[].light` | Optional. With it the screenshot follows the site theme; without it `dark` is shown in both |
+| `desktops[].alt` | Required, describes the screenshot |
+
+Rendered in file order; the first entry is selected on load. Screenshots are
+16:9, ideally 1920x1080 or larger, as PNG. The switcher is CSS only and
+supports up to 8 entries; `make check` and the build both fail beyond that, and
+on a file name with no matching file.

@@ -175,9 +175,29 @@ const packages = defineCollection({
   }),
 });
 
+/** A file name in astro/src/assets/screenshots/; lib/screenshots.ts resolves it. */
+const screenshotFile = z.string().regex(/^[a-z0-9][a-z0-9-]*\.(png|jpe?g|webp)$/,
+  'a file name in astro/src/assets/screenshots/, lowercase, e.g. desktop-gnome-dark.png');
+
 const bootloaders = defineCollection({
   loader: tomlRows('../data/packages.toml', 'bootloaders'),
-  schema: z.object({ id: z.string(), order: z.number().int(), name: z.string(), desc: z.string() }),
+  schema: z.object({
+    id: z.string(), order: z.number().int(), name: z.string(), desc: z.string(),
+    image: screenshotFile.optional(),
+    alt: z.string().min(1).optional(),
+  }).refine((b) => !b.image || b.alt, { message: 'a bootloader with an image needs alt text' }),
+});
+
+const desktops = defineCollection({
+  loader: tomlRows('../data/desktops.toml', 'desktops'),
+  schema: z.object({
+    id: z.string().regex(/^[a-z0-9-]+$/, 'lowercase id, used in the element id'),
+    order: z.number().int(),
+    name: z.string().min(1),
+    dark: screenshotFile,
+    light: screenshotFile.optional(),
+    alt: z.string().min(1),
+  }),
 });
 
 /**
@@ -208,4 +228,4 @@ const news = defineCollection({
   }),
 });
 
-export const collections = { mirrors, release, site, packages, bootloaders, news, arm };
+export const collections = { mirrors, release, site, packages, bootloaders, desktops, news, arm };

@@ -1,6 +1,8 @@
 # The preset software shown on the homepage, and the bootloader choice offered
 # by the installer. Copy lives here rather than in a template so it can be
-# edited without touching the site's markup.
+# edited without touching the site's markup. Bootloader `image` names a file in
+# astro/src/assets/screenshots/ and needs an `alt`; it is shown cropped to 16:9
+# from the top.
 
 [[packages]]
 name = "Dracut"
@@ -65,7 +67,11 @@ url  = "https://github.com/Jguer/yay"
 [[bootloaders]]
 name = "systemd-boot"
 desc = "Fast and minimal, for modern EFI systems. The EndeavourOS default."
+image = "boot-systemd-boot.png"
+alt   = "The systemd-boot menu on EndeavourOS, listing the kernel, its fallback entry and a reboot into the firmware interface."
 
 [[bootloaders]]
 name = "GRUB"
 desc = "Broad compatibility across EFI and older BIOS systems, and the only option on legacy hardware."
+image = "boot-grub.png"
+alt   = "The GRUB boot menu on EndeavourOS, listing EndeavourOS Linux, its advanced options and the UEFI firmware settings."

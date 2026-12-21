@@ -1,0 +1,52 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import { screenshot } from '../lib/screenshots';
+
+const desktops = (await getCollection('desktops'))
+  .map((e) => e.data)
+  .sort((a, b) => a.order - b.order);
+
+// The switcher is CSS only (radio inputs, no script), so nothing new has to be
+// added to the CSP hashes. base.css carries the selectors for up to 8 entries.
+const MAX = 8;
+if (desktops.length > MAX) {
+  throw new Error(`data/desktops.toml has ${desktops.length} entries; base.css supports ${MAX}`);
+}
+
+const widths = [640, 1152, 1920];
+const sizes = '(min-width: 72rem) 72rem, 100vw';
+---
+<section class="section" id="desktops">
+  <div class="container stack">
+<h2>Seven ways to launch</h2>
+<p class="lede">
+  Every desktop stays true to its creators, we only patch what is broken.<br />
+  Sway comes as a solid base with our own toolset for your deep-space dive, ready for you to start tiling and make it yours.
+</p>
+    <fieldset class="desktops">
+      <legend class="sr-only">Desktop screenshot</legend>
+      {desktops.map((d, i) => (
+        <input type="radio" class="desktops__radio sr-only" name="desktop" id={`desktop-${d.id}`} checked={i === 0} />
+      ))}
+      <div class="desktops__tabs">
+        {desktops.map((d) => <label for={`desktop-${d.id}`}>{d.name}</label>)}
+      </div>
+      <div class="desktops__panels">
+        {desktops.map((d, i) => (
+          <figure class="desktops__panel">
+            {/* With a light variant both are rendered and CSS shows the one that
+                matches the theme; display:none keeps the other from loading. */}
+            <Image src={screenshot(d.dark)} alt={d.alt} widths={widths} sizes={sizes}
+                   class:list={['shot', { 'shot--dark': d.light }]}
+                   loading={i === 0 ? 'eager' : 'lazy'} />
+            {d.light && (
+              <Image src={screenshot(d.light)} alt={d.alt} widths={widths} sizes={sizes}
+                     class="shot shot--light" loading={i === 0 ? 'eager' : 'lazy'} />
+            )}
+          </figure>
+        ))}
+      </div>
+    </fieldset>
+  </div>
+</section>
