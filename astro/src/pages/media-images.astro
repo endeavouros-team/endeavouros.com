@@ -9,15 +9,8 @@ import logoWhiteText from '../assets/media/logo-white-text.png';
 import logoIcon from '../assets/media/logo-icon.png';
 import logoWithText from '../assets/media/logo-with-text.png';
 
-import dePlasma from '../assets/media/de-plasma.png';
-import deGnome from '../assets/media/de-gnome.png';
-import deXfce from '../assets/media/de-xfce4.png';
-import deCinnamon from '../assets/media/de-cinnamon.png';
-import deBudgie from '../assets/media/de-budgie.png';
-import deMate from '../assets/media/de-mate.png';
-import deI3 from '../assets/media/de-i3.png';
-import deLxde from '../assets/media/de-lxde.png';
-import deLxqt from '../assets/media/de-lxqt.png';
+import { getCollection } from 'astro:content';
+import { screenshot } from '../lib/screenshots';
 
 const site = await siteData();
 
@@ -29,20 +22,12 @@ const logos = [
   { src: logoWithText, name: 'Mark with wordmark', file: 'EndeavourOS-logo3.png' },
 ];
 
-// Every desktop and window manager here ships as an install option, so the
-// caption is the name — the screenshot is what a reader is looking for and
-// describing the wallpaper in each would not help anyone choose.
-const desktops = [
-  { src: dePlasma, name: 'KDE Plasma' },
-  { src: deGnome, name: 'GNOME' },
-  { src: deXfce, name: 'Xfce' },
-  { src: deCinnamon, name: 'Cinnamon' },
-  { src: deBudgie, name: 'Budgie' },
-  { src: deMate, name: 'MATE' },
-  { src: deI3, name: 'i3' },
-  { src: deLxde, name: 'LXDE' },
-  { src: deLxqt, name: 'LXQt' },
-];
+// The same list as the desktop switcher on the homepage (data/desktops.toml),
+// so a new screenshot shows up in both places. Every entry ships as an install
+// option, so the caption is the name and the alt text comes from the data file.
+const desktops = (await getCollection('desktops'))
+  .map((e) => e.data)
+  .sort((a, b) => a.order - b.order);
 ---
 <Base
   title={`Media and logos — ${site.name}`}
@@ -62,10 +47,19 @@ const desktops = [
     <div class="container stack">
       <h2 id="logos">Logos</h2>
       <ul class="mediagrid mediagrid--logos">
-        {logos.map((l) => (
+        {logos.map((l, i) => (
           <li>
             <figure>
-              <Image src={l.src} alt={`EndeavourOS logo — ${l.name.toLowerCase()}`} widths={[320, 640]} sizes="(min-width: 48rem) 16rem, 45vw" />
+              <button type="button" class="zoom" popovertarget={`logo-${i}`} title="View the original">
+                <Image src={l.src} alt={`EndeavourOS logo — ${l.name.toLowerCase()}`} widths={[320, 640]} sizes="(min-width: 48rem) 16rem, 45vw" />
+              </button>
+              <div popover id={`logo-${i}`} class="lightbox lightbox--logo">
+                <img src={l.src.src} alt="" loading="lazy" width={l.src.width} height={l.src.height} />
+                <p class="lightbox__bar">
+                  <a href={l.src.src} download={l.file}>Download original</a>
+                  <button type="button" popovertarget={`logo-${i}`} popovertargetaction="hide">Close</button>
+                </p>
+              </div>
               <figcaption>{l.name}</figcaption>
             </figure>
           </li>
@@ -93,7 +87,17 @@ const desktops = [
         {desktops.map((d) => (
           <li>
             <figure>
-              <Image src={d.src} alt={`EndeavourOS running ${d.name}`} widths={[480, 960]} sizes="(min-width: 48rem) 22rem, 90vw" />
+              <button type="button" class="zoom" popovertarget={`shot-${d.id}`} title="View the original">
+                <Image src={screenshot(d.dark)} alt={d.alt} widths={[480, 960]} sizes="(min-width: 48rem) 22rem, 90vw" />
+              </button>
+              <div popover id={`shot-${d.id}`} class="lightbox">
+                <img src={screenshot(d.dark).src} alt="" loading="lazy"
+                     width={screenshot(d.dark).width} height={screenshot(d.dark).height} />
+                <p class="lightbox__bar">
+                  <a href={screenshot(d.dark).src} download={`endeavouros-${d.id}-dark.png`}>Download original</a>
+                  <button type="button" popovertarget={`shot-${d.id}`} popovertargetaction="hide">Close</button>
+                </p>
+              </div>
               <figcaption>{d.name}</figcaption>
             </figure>
           </li>
@@ -115,3 +119,23 @@ const desktops = [
     </div>
   </section>
 </Base>
+
+<style>
+  /*
+   * Click a thumbnail to see the original at full size without leaving the page.
+   * Native popover: no script (nothing new for the CSP), Esc or a click outside
+   * closes it, and the full-size file only loads once the popover is opened.
+   */
+  .zoom { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+  .zoom:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: var(--radius); }
+  .lightbox { inset: 0; margin: auto; width: min(92vw, 1600px); max-height: 92vh; padding: 0.75rem; border: 1px solid var(--rule);
+              border-radius: var(--radius); background: var(--bg-elev); color: var(--ink); overflow: auto; }
+  .lightbox::backdrop { background: rgb(0 0 0 / 0.8); }
+  .lightbox img { width: 100%; height: auto; max-height: calc(92vh - 4.5rem); object-fit: contain; border-radius: calc(var(--radius) - 0.25rem); }
+  .lightbox--logo { width: fit-content; height: fit-content; }
+  .lightbox--logo img { width: auto; max-width: 80vw; margin-inline: auto; background: repeating-conic-gradient(#8884 0 25%, transparent 0 50%) 0 0 / 16px 16px; }
+  .lightbox__bar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin: 0.6rem 0 0; }
+  .lightbox__bar button { border: 1px solid var(--rule); background: transparent; color: var(--ink-2);
+                          border-radius: 999px; padding: 0.3rem 0.9rem; cursor: pointer; }
+  .lightbox__bar button:hover { color: var(--accent); border-color: var(--accent); }
+</style>
