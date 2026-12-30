@@ -14,13 +14,14 @@
 
 # ---------- Africa ----------
 
-[[mirrors]]
-id          = "urban-wave-za"
-continent   = "Africa"
-country     = "South Africa"
-countryCode = "ZA"
-name        = "Urban Wave"
-base        = "https://mirrors.urbanwave.co.za/endeavouros/iso"
+# urban-wave-za: mirror went out of service in Dec 2026
+# [[mirrors]]
+# id          = "urban-wave-za"
+# continent   = "Africa"
+# country     = "South Africa"
+# countryCode = "ZA"
+# name        = "Urban Wave"
+# base        = "https://mirrors.urbanwave.co.za/endeavouros/iso"
 
 # ---------- Asia ----------
 
@@ -227,4 +228,3 @@ country     = "United States"
 countryCode = "US"
 name        = "Gigenet"
 base        = "https://mirrors.gigenet.com/endeavouros/iso"
-
