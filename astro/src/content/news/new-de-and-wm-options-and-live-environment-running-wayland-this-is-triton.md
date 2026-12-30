@@ -8,9 +8,9 @@ heroAlt: ""
 heroDecorative: true
 ---
 
-I promised fireworks before the end of the year in [this post](https://forum.endeavouros.com/t/saying-goodbye-to-2026/83521); here they are!!!
+I promised fireworks before the end of the year in [this post](https://forum.endeavouros.com/t/saying-goodbye-to-2026/83521), here they are!!!
 
-It has been in the pipeline for a while, but the team finally did it. Triton has arrived, and with this release, we have entered a new stage with the Endeavour project.
+It has been in the pipeline for a while, but the team finally did it. Triton has arrived, and with this release, we have entered a new stage with the EndeavourOS project.
 
 Technically, Triton brings a lot of changes to the ISO and new options to choose from. But we are also saying goodbye to a few DE and WM options.
 
@@ -37,7 +37,7 @@ Triton’s live environment and offline installer are shipping with:
 
 ## Changes and workarounds
 
-- **The Live environment** - The Live environment now runs Plasma completely on Wayland, due to the upstream changes KDE brought to the Plasma environment. This change comes with proper autoscaling for VMs and HiDPI screens. At the moment, the keyboard layout doesn't switch automatically, but we have created a layout switcher on the right side of the panel, or you can use the button in our Welcome app to do so.
+- **The Live environment** - The Live environment now runs Plasma on Wayland, due to the upstream changes KDE brought to the Plasma environment. This change comes with proper autoscaling for VMs and HiDPI screens. At the moment, the keyboard layout doesn't switch automatically, but we have created a layout switcher on the right side of the panel, or you can use the button in our Welcome app to do so.
 
 - **Desktop options removed and new ones added** - With Triton, we have said goodbye to MATE, LXDE and i3.
 
@@ -45,19 +45,19 @@ Triton’s live environment and offline installer are shipping with:
 
 - **Sway** - Sway now replaces i3 in our options. This WM that runs Wayland has been pre-set by [@joekamprad](https://forum.endeavouros.com/u/joekamprad) and comes ready to use out of the box. It uses greetd and tuigreet for login, and in case Nvidia is used, it automatically adds the Nvidia start option.
 
-- **Budgie** - Budgie is still missing from our options due to upstream issues. When those are resolved, we will add it back in our future releases.
+- **Budgie** is still left out, as in the last release. On Arch it ships as a Wayland session, which isn't mature yet. It will come back once it works well
 
-- **Plasma** - When Plasma is selected, it will be installed with Plasma login manager by default instead of SDDM.
+- **Plasma** - Plasma is now Wayland only; `plasma-x11-session` is no longer installed. It also comes with Plasma login manager by default instead of SDDM.
 
-- **Dark and Light mode** - Dark and light modes are completely working on Plasma, GNOME and COSMIC, including wallpaper colour change.
+- **Dark and Light mode** - Dark and light modes now work fully on Plasma, GNOME and COSMIC, and the wallpaper switches along with the mode.
 
-- **Hardinfo2** - This is a new tool installed by default to give you the proper info about your hardware and inform you when drivers or packages are missing for your setup.
+- **Hardinfo2** - This new tool is included in the live session, so you can check your hardware before installing. It is not installed on your system by default.
 
-- **NVIDIA** - When the default boot option is selected on the ISO, the installer will boot and later install the open-source drivers for NVIDIA hardware (Nouveau). This will prevent issues booting the ISO with newer Nvidia hardware. With the Nvidia boot option, **only for RTX/Turing and newer**, the Nvidia drivers will be used to boot the ISO and installed during the installation process.
+- **NVIDIA** - The default boot option works for all GPUs. On NVIDIA hardware, it boots the ISO with the open-source driver (nouveau/NVK) and installs the same driver on your system. This fixes boot problems on NVIDIA systems. The NVIDIA boot option, **only for RTX/Turing and newer**, uses the NVIDIA drivers for both the live session and the installed system.
 
-- **Legacy Intel graphics** - The Intel legacy GPU installer is gone; `xf86-video-intel` support is dropped. BIOS systems are still supported.
+- **Legacy Intel graphics** - The Intel legacy GPU installer is gone; `xf86-video-intel` support is dropped.
 
-- **X11 netinstall group** - The general "X11" netinstall group is gone. Each X11-based desktop (Xfce, Cinnamon, LXQt…) now pulls in the Xorg packages it needs itself.
+- **X11 netinstall group** - The general "X11" netinstall group is gone. Each X11-based desktop (Xfce, Cinnamon, LXQt…) now pulls in the Xorg packages it needs itself. These desktops still use X11 by default.
 
 ![Artist’s impression of Triton seen from high above its icy surface, with the distant Sun at upper left and the blue crescent of Neptune.](../../assets/news/2026/eso1015a.jpg)
 
@@ -69,7 +69,7 @@ Triton’s live environment and offline installer are shipping with:
 
 - **Mount options** - NVMe and MMC disks are now correctly detected as SSDs.
 
-- **Qt6/Wayland** - Reverted the `createWindowContainer` change, which fixes keyboard input in QML modules (keyboardq/usersq) under pure Wayland.
+- **Qt6/Wayland** - Reverted the `createWindowContainer` change, which fixes keyboard input in QML modules (keyboardq/usersq) under pure Wayland. In the live session, Calamares still runs through XWayland.
 
 - **KPMcore fix** - Fixed an issue with the latest KPMcore version.
 
@@ -77,7 +77,11 @@ Triton’s live environment and offline installer are shipping with:
 
 - **Mirror ranking (reflector by country)** - Runs early in `run_before_squashfs.sh`, before any packages are fetched.
 
-## Known issues (causd by wayland switching)
+- **Keymap fix** - The keyboard layout you choose is now also synced to `/etc/vconsole.conf`, which fixes wrong keymaps on the installed system.
+
+## Known issues (Live session in virtual machines)
+
+These only affect the Wayland live session when it runs inside a virtual machine.
 
 - **QEMU/SPICE** - Copying from guest to host does not work, and drag-and-drop is not available.
 
