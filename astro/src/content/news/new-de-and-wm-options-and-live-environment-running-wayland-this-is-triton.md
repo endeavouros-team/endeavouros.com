@@ -45,7 +45,7 @@ Triton’s live environment and offline installer are shipping with:
 
 - **Sway** - Sway now replaces i3 in our options. This WM that runs Wayland has been pre-set by [@joekamprad](https://forum.endeavouros.com/u/joekamprad) and comes ready to use out of the box. It uses greetd and tuigreet for login, and in case Nvidia is used, it automatically adds the Nvidia start option.
 
-- **Budgie** is still left out, as in the last release. On Arch it ships as a Wayland session, which isn't mature yet. It will come back once it works well
+- **Budgie** - Still left out, as in the last release. On Arch it ships as a Wayland session, which isn't mature yet. It will come back once it works well.
 
 - **Plasma** - Plasma is now Wayland only; `plasma-x11-session` is no longer installed. It also comes with Plasma login manager by default instead of SDDM.
 
@@ -69,7 +69,7 @@ Triton’s live environment and offline installer are shipping with:
 
 - **Mount options** - NVMe and MMC disks are now correctly detected as SSDs.
 
-- **Qt6/Wayland** - Reverted the `createWindowContainer` change, which fixes keyboard input in QML modules (keyboardq/usersq) under pure Wayland. In the live session, Calamares still runs through XWayland.
+- **Qt6/Wayland** - The live session runs on Wayland, but the installer itself still runs through XWayland for now.
 
 - **KPMcore fix** - Fixed an issue with the latest KPMcore version.
 
