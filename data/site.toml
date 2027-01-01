@@ -105,3 +105,7 @@ icon = "donate"
 name = "Merchandise"
 url  = "https://www.redbubble.com/people/EndeavourOS/shop"
 icon = "merch"
+[[footer.links]]
+name = "Join the crew"
+url  = "https://endeavouros.com/join/"
+icon = "join"

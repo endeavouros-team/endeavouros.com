@@ -4,9 +4,10 @@
  * Brand marks are taken verbatim from Simple Icons (CC0 1.0, simpleicons.org,
  * v16.41.0): 24x24, single path, drawn with fill="currentColor". They are
  * inlined here rather than pulled in as a package to keep the dependency list
- * short. `wiki` and `merch` are stroke icons in the style of the header and
- * theme-toggle icons: the wiki has no brand mark, and the shop bag stays
- * neutral so switching the merchandise provider only means changing the URL.
+ * short. `wiki`, `merch` and `join` are stroke icons in the style of the
+ * header and theme-toggle icons: the wiki has no brand mark, the shop bag stays
+ * neutral so switching the merchandise provider only means changing the URL,
+ * and `join` (people, path after Lucide, ISC license) links to the crew page.
  */
 export type FooterIcon = { kind: 'fill' | 'stroke'; body: string };
 
@@ -18,6 +19,7 @@ export const footerIcons = {
   bluesky: { kind: 'fill', body: '<path d="M5.202 2.857C7.954 4.922 10.913 9.11 12 11.358c1.087-2.247 4.046-6.436 6.798-8.501C20.783 1.366 24 .213 24 3.883c0 .732-.42 6.156-.667 7.037-.856 3.061-3.978 3.842-6.755 3.37 4.854.826 6.089 3.562 3.422 6.299-5.065 5.196-7.28-1.304-7.847-2.97-.104-.305-.152-.448-.153-.327 0-.121-.05.022-.153.327-.568 1.666-2.782 8.166-7.847 2.97-2.667-2.737-1.432-5.473 3.422-6.3-2.777.473-5.899-.308-6.755-3.369C.42 10.04 0 4.615 0 3.883c0-3.67 3.217-2.517 5.202-1.026"/>' },
   donate: { kind: 'fill', body: '<path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12c2.54 0 4.894-.79 6.834-2.135l-3.107-3.109a7.715 7.715 0 1 1 0-13.512l3.107-3.109A11.943 11.943 0 0 0 12 0zm9.865 5.166l-3.109 3.107A7.67 7.67 0 0 1 19.715 12a7.682 7.682 0 0 1-.959 3.727l3.109 3.107A11.943 11.943 0 0 0 24 12c0-2.54-.79-4.894-2.135-6.834z"/>' },
   merch: { kind: 'stroke', body: '<path d="M5 8h14l-1 12H6z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/>' },
+  join: { kind: 'stroke', body: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>' },
   wiki: { kind: 'stroke', body: '<path d="M12 6.5C10.5 5 8 4.5 4 4.5v13c4 0 6.5.5 8 2 1.5-1.5 4-2 8-2v-13c-4 0-6.5.5-8 2z"/><path d="M12 6.5v13"/>' },
 } satisfies Record<string, FooterIcon>;
 
