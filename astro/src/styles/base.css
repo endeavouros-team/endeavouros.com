@@ -24,11 +24,6 @@ img, svg { display: block; max-width: 100%; height: auto; }
 
 /* Keep in-page anchor targets clear of the sticky site header. */
 html { scroll-padding-block-start: 5rem; }
-/* Every page: each top-level section snaps into place under the sticky header,
- * with the wheel, the arrow keys and Page Up/Down. mandatory is safe: browsers
- * scroll freely inside a section taller than the window. */
-html { scroll-snap-type: y mandatory; }
-main > section { scroll-snap-align: start; }
 
 a { color: var(--accent); text-underline-offset: 0.2em; }
 a:hover { color: var(--accent-hover); }
@@ -184,10 +179,6 @@ code, kbd, pre { font-family: var(--font-mono); font-size: 0.9375em; }
 }
 .desktops__tabs label:hover { color: var(--accent); border-color: var(--accent); }
 .desktops__panel { display: none; margin: 0; }
-/* Cap the screenshot so heading, text, tabs and picture fit on one screen
- * together: on a wide but short window the 16:9 picture would otherwise run
- * past the bottom edge. */
-.desktops__panels { max-width: max(22rem, calc((100svh - 28rem) * 16 / 9)); }
 .shot { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover;
          border-radius: var(--radius, 0.75rem); border: 1px solid var(--rule);
          box-shadow: 0 1.25rem 3rem -1.5rem color-mix(in srgb, var(--accent-fill) 45%, transparent); }
@@ -240,19 +231,6 @@ code, kbd, pre { font-family: var(--font-mono); font-size: 0.9375em; }
  * ---------- hero ----------
  */
 .hero { padding-block: clamp(3.5rem, 10vw, 7rem); text-align: center; position: relative; overflow: hidden; }
-/* The hero fills the first screen below the sticky header, so the next section
- * starts at the fold instead of being cut off halfway. The arrow at the bottom
- * is a plain anchor link to it. */
-.hero { min-height: calc(100svh - 5rem); display: grid; align-content: center; }
-.hero__next { position: absolute; inset-inline: 0; inset-block-end: clamp(1rem, 3vh, 2rem);
-              margin-inline: auto; width: 2.75rem; height: 2.75rem; display: grid; place-items: center;
-              border-radius: 50%; border: 1px solid var(--rule); color: var(--ink-2); }
-.hero__next:hover { color: var(--accent); border-color: var(--accent); }
-.hero__next svg { width: 1.4rem; height: 1.4rem; }
-@media (prefers-reduced-motion: no-preference) {
-  .hero__next svg { animation: hero-next 2.4s ease-in-out infinite; }
-  @keyframes hero-next { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(3px); } }
-}
 .hero::after {
   content: ""; position: absolute; inset: 0; z-index: -1;
   background: radial-gradient(ellipse 80% 55% at 50% 0%,
