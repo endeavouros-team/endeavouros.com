@@ -329,6 +329,47 @@ From `~/endeavouros.com/astro`, start the server if it is not already running:
 A pass prints `http://localhost:4321/`; the edited page, for example
 `http://localhost:4321/about-us/`, opens and shows the new wording.
 
+### Page heads, the jump strip and the starfield
+
+Every page starts with the same head: an icon beside the title, the page's intro
+below it. It is the component `astro/src/components/PageHead.astro`, used like this:
+
+    <PageHead title="Media and logos" icon="media">
+      <p class="lede">The intro text.</p>
+      <p class="hero__actions">
+        <a class="btn btn--primary" href="...">A button</a>
+      </p>
+    </PageHead>
+
+- `title` is the page heading. `icon` is `mark` for the EndeavourOS logo, or a name
+  from `astro/src/lib/page-icons.ts`. That file holds one icon per page; the info
+  cards use the same one for the page they link to, so change a page's icon there
+  and it changes everywhere. A new icon is a 24x24 stroke path, for example from
+  lucide.dev.
+- Anything between the tags is the intro: a `lede` paragraph, buttons in
+  `hero__actions`, more text.
+
+The jump strip needs no setting. A page with two or more blocks below the head,
+each a `<section>` with an `<h2>`, gets it automatically
+(`astro/src/lib/section-nav.ts`): the entries are those headings, and the head then
+fills the first screen with the strip as its foot. Add a block with a heading and it
+appears in the strip; a page with fewer than two such blocks has no strip.
+
+The starfield behind every head lives in `astro/src/styles/base.css`, under the
+comment that starts `A starfield behind every page head`. It is CSS only and changes
+nothing but opacity, so it stays smooth:
+
+- The still field of faint stars is the `.hero::before` rule.
+- The glittering stars are `.hero__sky > span:nth-child(n)`, one single star each with
+  its position and size, and `--offset`, its place in the turn order.
+  `PageHead.astro` makes the 24 elements (`length: 24`).
+- The pace is the `hero-glitter` animation: a 9.6s cycle for 24 stars means one glint
+  every 0.4s. To change the pace or the number of stars, keep cycle = stars x step and
+  give star n the offset -(cycle - (n - 1) x step), the first star 0s. A glint fills
+  the first 3.2% of the cycle in the keyframes; that must stay below one step's share
+  (100% / stars, 4.2% for 24), or two stars glint at once.
+- Visitors whose system asks for reduced motion see the stars still.
+
 ## Publish
 
 You need push access to the repository; everyone on the website team has it. Anyone else
