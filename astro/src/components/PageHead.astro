@@ -14,6 +14,10 @@ interface Props { title: string; icon: 'mark' | PageIconName }
 const { title, icon } = Astro.props;
 ---
 <section class="hero">
+  {/* Decorative star layers, drawn and timed in base.css (see .hero__sky). */}
+  <div class="hero__sky" aria-hidden="true">
+    {Array.from({ length: 24 }, () => <span />)}
+  </div>
   <div class="container hero__inner">
     {icon === 'mark'
       ? <Mark class="hero__mark" role="presentation" aria-hidden="true" />

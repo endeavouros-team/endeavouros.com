@@ -266,6 +266,117 @@ code, kbd, pre { font-family: var(--font-mono); font-size: 0.9375em; }
               color-mix(in srgb, var(--accent-fill) 26%, transparent), transparent 70%);
 }
 /*
+ * A starfield behind every page head, CSS only, no script. Nothing moves or
+ * scales: a shifted or scaled layer judders and goes grainy in Firefox on
+ * Linux, so all the life in it is opacity, which every browser runs smoothly.
+ * Faint stars sit on the head itself, repeated in a tile. Above them PageHead
+ * adds a sky (.hero__sky) of 24 single stars, plain points of different sizes
+ * at fixed spots, not tiled, so each exists once. They take turns glinting:
+ * one at a time, then the next somewhere else, without pause. Stars use the
+ * ink colour: light points on dark, faint dark points on light. For anyone who
+ * asked their system for reduced motion the sky holds still.
+ */
+.hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image:
+    radial-gradient(circle at 79px 124px, color-mix(in srgb, var(--ink) 35%, transparent) 0.9px, transparent 1.5px),
+    radial-gradient(circle at 125px 127px, color-mix(in srgb, var(--ink) 50%, transparent) 0.8px, transparent 1.4px),
+    radial-gradient(circle at 306px 149px, color-mix(in srgb, var(--ink) 35%, transparent) 0.7px, transparent 1.3px),
+    radial-gradient(circle at 214px 234px, color-mix(in srgb, var(--ink) 65%, transparent) 0.5px, transparent 1.1px),
+    radial-gradient(circle at 164px 16px, color-mix(in srgb, var(--ink) 50%, transparent) 0.6px, transparent 1.2px),
+    radial-gradient(circle at 138px 104px, color-mix(in srgb, var(--ink) 65%, transparent) 0.8px, transparent 1.4px),
+    radial-gradient(circle at 54px 55px, color-mix(in srgb, var(--ink) 50%, transparent) 0.7px, transparent 1.3px),
+    radial-gradient(circle at 226px 208px, color-mix(in srgb, var(--ink) 35%, transparent) 0.5px, transparent 1.1px),
+    radial-gradient(circle at 60px 22px, color-mix(in srgb, var(--ink) 35%, transparent) 0.8px, transparent 1.4px),
+    radial-gradient(circle at 32px 201px, color-mix(in srgb, var(--ink) 65%, transparent) 0.6px, transparent 1.2px),
+    radial-gradient(circle at 238px 311px, color-mix(in srgb, var(--ink) 65%, transparent) 0.7px, transparent 1.3px),
+    radial-gradient(circle at 205px 93px, color-mix(in srgb, var(--ink) 50%, transparent) 0.8px, transparent 1.4px),
+    radial-gradient(circle at 108px 145px, color-mix(in srgb, var(--ink) 35%, transparent) 0.8px, transparent 1.4px),
+    radial-gradient(circle at 296px 156px, color-mix(in srgb, var(--ink) 50%, transparent) 0.7px, transparent 1.3px),
+    radial-gradient(circle at 11px 124px, color-mix(in srgb, var(--ink) 65%, transparent) 0.6px, transparent 1.2px),
+    radial-gradient(circle at 297px 173px, color-mix(in srgb, var(--ink) 50%, transparent) 0.5px, transparent 1.1px),
+    radial-gradient(circle at 37px 70px, color-mix(in srgb, var(--ink) 35%, transparent) 0.8px, transparent 1.4px),
+    radial-gradient(circle at 259px 221px, color-mix(in srgb, var(--ink) 65%, transparent) 0.7px, transparent 1.3px),
+    radial-gradient(circle at 89px 236px, color-mix(in srgb, var(--ink) 35%, transparent) 0.6px, transparent 1.2px),
+    radial-gradient(circle at 194px 257px, color-mix(in srgb, var(--ink) 65%, transparent) 0.8px, transparent 1.4px),
+    radial-gradient(circle at 219px 161px, color-mix(in srgb, var(--ink) 50%, transparent) 0.6px, transparent 1.2px),
+    radial-gradient(circle at 130px 131px, color-mix(in srgb, var(--ink) 50%, transparent) 0.7px, transparent 1.3px);
+  background-size: 320px 320px;
+  opacity: 0.9;
+}
+/* On the light theme dark dots read as dust on the screen: keep them faint. */
+:root[data-theme="light"] .hero::before,
+:root[data-theme="light"] .hero__sky { opacity: 0.35; }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) .hero::before,
+  :root:not([data-theme]) .hero__sky { opacity: 0.35; }
+}
+.hero__sky, .hero__sky > span { position: absolute; inset: 0; pointer-events: none; }
+.hero__sky { z-index: -1; }
+.hero__sky > span { opacity: 0.3; }
+.hero__sky > span:nth-child(1) { --offset: 0s;
+  background-image: radial-gradient(circle at 55.7% 69.5%, color-mix(in srgb, var(--ink) 90%, transparent) 1.4px, transparent 2.1px); }
+.hero__sky > span:nth-child(2) { --offset: -9.2s;
+  background-image: radial-gradient(circle at 45.6% 95.0%, color-mix(in srgb, var(--ink) 90%, transparent) 1.4px, transparent 2.1px); }
+.hero__sky > span:nth-child(3) { --offset: -8.8s;
+  background-image: radial-gradient(circle at 5.6% 63.9%, color-mix(in srgb, var(--ink) 90%, transparent) 1.6px, transparent 2.3px); }
+.hero__sky > span:nth-child(4) { --offset: -8.4s;
+  background-image: radial-gradient(circle at 76.2% 35.0%, color-mix(in srgb, var(--ink) 90%, transparent) 1.2px, transparent 1.9px); }
+.hero__sky > span:nth-child(5) { --offset: -8.0s;
+  background-image: radial-gradient(circle at 74.1% 68.0%, color-mix(in srgb, var(--ink) 90%, transparent) 1.4px, transparent 2.1px); }
+.hero__sky > span:nth-child(6) { --offset: -7.6s;
+  background-image: radial-gradient(circle at 75.8% 94.2%, color-mix(in srgb, var(--ink) 90%, transparent) 1.6px, transparent 2.3px); }
+.hero__sky > span:nth-child(7) { --offset: -7.2s;
+  background-image: radial-gradient(circle at 26.4% 93.0%, color-mix(in srgb, var(--ink) 90%, transparent) 1.6px, transparent 2.3px); }
+.hero__sky > span:nth-child(8) { --offset: -6.8s;
+  background-image: radial-gradient(circle at 56.1% 34.0%, color-mix(in srgb, var(--ink) 90%, transparent) 0.8px, transparent 1.5px); }
+.hero__sky > span:nth-child(9) { --offset: -6.4s;
+  background-image: radial-gradient(circle at 61.9% 8.8%, color-mix(in srgb, var(--ink) 90%, transparent) 1.6px, transparent 2.3px); }
+.hero__sky > span:nth-child(10) { --offset: -6.0s;
+  background-image: radial-gradient(circle at 46.0% 29.8%, color-mix(in srgb, var(--ink) 90%, transparent) 1.2px, transparent 1.9px); }
+.hero__sky > span:nth-child(11) { --offset: -5.6s;
+  background-image: radial-gradient(circle at 11.5% 39.1%, color-mix(in srgb, var(--ink) 90%, transparent) 1.4px, transparent 2.1px); }
+.hero__sky > span:nth-child(12) { --offset: -5.2s;
+  background-image: radial-gradient(circle at 93.4% 38.5%, color-mix(in srgb, var(--ink) 90%, transparent) 1.4px, transparent 2.1px); }
+.hero__sky > span:nth-child(13) { --offset: -4.8s;
+  background-image: radial-gradient(circle at 94.5% 94.9%, color-mix(in srgb, var(--ink) 90%, transparent) 1.4px, transparent 2.1px); }
+.hero__sky > span:nth-child(14) { --offset: -4.4s;
+  background-image: radial-gradient(circle at 7.0% 81.3%, color-mix(in srgb, var(--ink) 90%, transparent) 1.6px, transparent 2.3px); }
+.hero__sky > span:nth-child(15) { --offset: -4.0s;
+  background-image: radial-gradient(circle at 10.9% 20.6%, color-mix(in srgb, var(--ink) 90%, transparent) 1.4px, transparent 2.1px); }
+.hero__sky > span:nth-child(16) { --offset: -3.6s;
+  background-image: radial-gradient(circle at 88.3% 8.0%, color-mix(in srgb, var(--ink) 90%, transparent) 1.2px, transparent 1.9px); }
+.hero__sky > span:nth-child(17) { --offset: -3.2s;
+  background-image: radial-gradient(circle at 23.2% 36.9%, color-mix(in srgb, var(--ink) 90%, transparent) 1.4px, transparent 2.1px); }
+.hero__sky > span:nth-child(18) { --offset: -2.8s;
+  background-image: radial-gradient(circle at 43.8% 21.1%, color-mix(in srgb, var(--ink) 90%, transparent) 1.4px, transparent 2.1px); }
+.hero__sky > span:nth-child(19) { --offset: -2.4s;
+  background-image: radial-gradient(circle at 21.6% 58.4%, color-mix(in srgb, var(--ink) 90%, transparent) 1.6px, transparent 2.3px); }
+.hero__sky > span:nth-child(20) { --offset: -2.0s;
+  background-image: radial-gradient(circle at 23.4% 4.2%, color-mix(in srgb, var(--ink) 90%, transparent) 0.8px, transparent 1.5px); }
+.hero__sky > span:nth-child(21) { --offset: -1.6s;
+  background-image: radial-gradient(circle at 74.0% 11.7%, color-mix(in srgb, var(--ink) 90%, transparent) 1.4px, transparent 2.1px); }
+.hero__sky > span:nth-child(22) { --offset: -1.2s;
+  background-image: radial-gradient(circle at 55.5% 79.8%, color-mix(in srgb, var(--ink) 90%, transparent) 1.6px, transparent 2.3px); }
+.hero__sky > span:nth-child(23) { --offset: -0.8s;
+  background-image: radial-gradient(circle at 36.8% 63.5%, color-mix(in srgb, var(--ink) 90%, transparent) 1.0px, transparent 1.7px); }
+.hero__sky > span:nth-child(24) { --offset: -0.4s;
+  background-image: radial-gradient(circle at 92.8% 62.1%, color-mix(in srgb, var(--ink) 90%, transparent) 1.4px, transparent 2.1px); }
+@media (prefers-reduced-motion: no-preference) {
+  .hero__sky > span { animation: hero-glitter 9.6s linear var(--offset) infinite; }
+  /* One shared cycle for all 24 stars, each 0.4s after the one before: every
+     0.4s exactly one star glints, a sharp flash and a smaller after-sparkle
+     that are over within its 0.4s slot, so no two ever light up together and
+     there is never a gap. The rest of the cycle a star only glimmers. */
+  @keyframes hero-glitter {
+    0%, 3.2%, 100% { opacity: 0.3; }
+    0.6% { opacity: 1; }
+    1.4% { opacity: 0.3; }
+    2%   { opacity: 0.75; }
+  }
+}
+
+/*
  * The mark sits beside the text rather than above it: the wordmark is already
  * in the header, so repeating it here would say the name twice, and the mark
  * alone anchors the hero without competing with the headline.
