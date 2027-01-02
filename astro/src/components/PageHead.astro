@@ -1,0 +1,26 @@
+---
+/*
+ * The head of every page, laid out like the homepage: an icon beside the title,
+ * the page's own intro below the title (the default slot). The homepage and
+ * Info carry the EndeavourOS mark, every other page its icon from
+ * lib/page-icons.ts, the same one that marks links to it elsewhere.
+ */
+// The mark rather than the full lockup: the header already carries the
+// wordmark, and a 3.8:1 lockup does not sit beside a block of text.
+import Mark from '../../../brand/mark.svg';
+import Icon from './Icon.astro';
+import { pageIcons, type PageIconName } from '../lib/page-icons';
+interface Props { title: string; icon: 'mark' | PageIconName }
+const { title, icon } = Astro.props;
+---
+<section class="hero">
+  <div class="container hero__inner">
+    {icon === 'mark'
+      ? <Mark class="hero__mark" role="presentation" aria-hidden="true" />
+      : <Icon icon={pageIcons[icon]} class="hero__mark hero__icon" strokeWidth={1.5} />}
+    <div class="hero__text">
+      <h1>{title}</h1>
+      <slot />
+    </div>
+  </div>
+</section>

@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
 import { armImages, siteData } from '../lib/site';
 import ArmDeviceTile from '../components/ArmDeviceTile.astro';
 import { footerIcons } from '../lib/footer-icons';
@@ -17,24 +18,21 @@ const checksumFile = devices[0].sha512.slice(devices[0].sha512.lastIndexOf('/') 
   title={`EndeavourOS ARM — ${site.name}`}
   description="EndeavourOS images for Raspberry Pi, Odroid and PineBook Pro, and how to install them."
 >
-  <section class="section">
-    <div class="container stack">
-      <h1>EndeavourOS ARM</h1>
-      <p class="lede">
-        A community-driven release for ARM single-board computers and laptops.
-      </p>
-      <div class="arm-links">
-        <a class="btn btn--ghost" href="https://github.com/endeavouros-arm" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" set:html={footerIcons.github.body} />
-          EndeavourOS ARM on GitHub
-        </a>
-        <a class="btn btn--ghost" href="https://forum.endeavouros.com/c/arm" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" set:html={footerIcons.forum.body} />
-          EndeavourOS ARM forum
-        </a>
-      </div>
+  <PageHead title="EndeavourOS ARM" icon="arm">
+    <p class="lede">
+      A community-driven release for ARM single-board computers and laptops.
+    </p>
+    <div class="arm-links">
+      <a class="btn btn--ghost" href="https://github.com/endeavouros-arm" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" set:html={footerIcons.github.body} />
+        EndeavourOS ARM on GitHub
+      </a>
+      <a class="btn btn--ghost" href="https://forum.endeavouros.com/c/arm" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" set:html={footerIcons.forum.body} />
+        EndeavourOS ARM forum
+      </a>
     </div>
-  </section>
+  </PageHead>
 
   <section class="section section--sunken">
     <div class="container stack">

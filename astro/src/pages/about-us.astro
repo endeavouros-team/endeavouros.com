@@ -1,9 +1,9 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
 import { siteData } from '../lib/site';
 
-import heroImg from '../assets/about/endeavouros-4.jpg';
 import antergosImg from '../assets/about/antergos-blue.png';
 import wallImg from '../assets/about/endeavour-wall-9.jpg';
 import firstSiteImg from '../assets/about/first-website.png';
@@ -70,77 +70,95 @@ for (const m of milestones) {
   title={`About us — ${site.name}`}
   description="How EndeavourOS grew out of the Antergos community in 2019, what it set out to be, and every notable release since."
 >
-  <section class="section">
+  <PageHead title="About us" icon="about">
+    <p class="lede">
+      EndeavourOS began with a community that refused to disband, and it is still the reason
+      the distro exists.
+    </p>
+  </PageHead>
+
+  <section class="section section--sunken" id="born-from-a-community">
     <div class="container stack">
-      <h1>About us</h1>
-      <p class="lede">
-        EndeavourOS began with a community that refused to disband, and it is still the reason
-        the distro exists.
-      </p>
-      <Image src={heroImg} alt="" widths={[640, 1024, 1440]} sizes="(min-width: 60rem) 60rem, 100vw"
-             loading="eager" class="about-cover" />
+      <h2>Born from a community</h2>
       <div class="about post__body">
+        <p>
+          When the popular Arch-based distro Antergos ended its run in May 2019, it left a
+          friendly and extremely helpful community behind. Within days of the announcement,
+          Bryan Poerwoatmodjo put forward the idea of continuing that community feeling on a new
+          forum, open to any Arch or Arch-based Linux user. The response was enthusiastic enough
+          to get the project going.
+        </p>
+        <p>
+          Johannes Kamprad, Fernando Omiechuk Frozi and Manuel quickly joined him to set the
+          project up, and when they did, the plan changed: from preserving the old community on
+          a new forum, to creating a new distro with that community at its core.
+        </p>
+        <figure class="about-pair">
+          <Image src={antergosImg} alt="The Antergos logo — a blue rounded triangle with a white sail inside it — next to the antergos wordmark, on a dark blue wallpaper." widths={[480, 960]} sizes="(min-width: 45rem) 22rem, 100vw" />
+          <Image src={wallImg} alt="The early Endeavour wallpaper: the purple and orange EndeavourOS sail logo over blurred lights." widths={[480, 960]} sizes="(min-width: 45rem) 22rem, 100vw" />
+          <figcaption>From Antergos to Endeavour.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
 
-      <p>
-        When the popular Arch-based distro Antergos ended its run in May 2019, it left a
-        friendly and extremely helpful community behind. Within days of the announcement,
-        Bryan Poerwoatmodjo put forward the idea of continuing that community feeling on a new
-        forum, open to any Arch or Arch-based Linux user. The response was enthusiastic enough
-        to get the project going.
-      </p>
-      <p>
-        Johannes Kamprad, Fernando Omiechuk Frozi and Manuel quickly joined him to set the
-        project up, and when they did, the plan changed: from preserving the old community on
-        a new forum, to creating a new distro with that community at its core.
-      </p>
+  <section class="section" id="a-road-of-our-own">
+    <div class="container stack">
+      <h2>A road of our own</h2>
+      <div class="about post__body">
+        <p>
+          In turning Endeavour into EndeavourOS, we deliberately travelled a different road than
+          Antergos did. It never was and never will be our intention to be an Antergos clone —
+          our departure point was the Antergos <em>community</em>, not the distro. That is why we
+          let go of our predecessor's look and feel and found our own voice instead.
+        </p>
+        <p>
+          To keep the project manageable, we decided early in development to provide a basic
+          system that stays close to Arch Linux. We aim at a Linux user with an intermediate
+          level of knowledge, who likes a system that needs hands-on customisation from the
+          outset — with the help of our main standout feature, a vibrant and friendly community.
+        </p>
+      </div>
+    </div>
+  </section>
 
-      <figure class="about-pair">
-        <Image src={antergosImg} alt="The Antergos logo — a blue rounded triangle with a white sail inside it — next to the antergos wordmark, on a dark blue wallpaper." widths={[480, 960]} sizes="(min-width: 45rem) 22rem, 100vw" />
-        <Image src={wallImg} alt="The early Endeavour wallpaper: the purple and orange EndeavourOS sail logo over blurred lights." widths={[480, 960]} sizes="(min-width: 45rem) 22rem, 100vw" />
-        <figcaption>From Antergos to Endeavour.</figcaption>
-      </figure>
+  <section class="section section--sunken" id="first-launch">
+    <div class="container stack">
+      <h2>First launch</h2>
+      <div class="about post__body">
+        <figure>
+          <Image
+            src={firstSiteImg}
+            alt="The first EndeavourOS website: a dark page headed “EndeavourOS”, with the purple and grey planet logo above a short introduction and a download link."
+            widths={[640, 1024]}
+            sizes="(min-width: 45rem) 45rem, 100vw"
+          />
+          <figcaption>First release, and a snapshot of the original website.</figcaption>
+        </figure>
+        <p>
+          The result was a distro that is lightweight and ships with a minimum of preinstalled
+          apps — an almost blank canvas, ready to personalise. Our first release shipped only an
+          offline installer with our customised Xfce desktop; the online installer arrived on the
+          ISO in December of the same year.
+        </p>
+      </div>
+    </div>
+  </section>
 
-      <p>
-        In turning Endeavour into EndeavourOS, we deliberately travelled a different road than
-        Antergos did. It never was and never will be our intention to be an Antergos clone —
-        our departure point was the Antergos <em>community</em>, not the distro. That is why we
-        let go of our predecessor's look and feel and found our own voice instead.
-      </p>
-      <p>
-        To keep the project manageable, we decided early in development to provide a basic
-        system that stays close to Arch Linux. We aim at a Linux user with an intermediate
-        level of knowledge, who likes a system that needs hands-on customisation from the
-        outset — with the help of our main standout feature, a vibrant and friendly community.
-      </p>
-
-      <figure>
-        <Image
-          src={firstSiteImg}
-          alt="The first EndeavourOS website: a dark page headed “EndeavourOS”, with the purple and grey planet logo above a short introduction and a download link."
-          widths={[640, 1024]}
-          sizes="(min-width: 45rem) 45rem, 100vw"
-        />
-        <figcaption>First release, and a snapshot of the original website.</figcaption>
-      </figure>
-
-      <p>
-        The result was a distro that is lightweight and ships with a minimum of preinstalled
-        apps — an almost blank canvas, ready to personalise. Our first release shipped only an
-        offline installer with our customised Xfce desktop; the online installer arrived on the
-        ISO in December of the same year.
-      </p>
-
-      <figure>
-        <Image src={armImg} alt="The announcement graphic: two single-board computers lit purple — one under a tall finned heatsink, one a Raspberry Pi — beside the words “EndeavourOS ARM will be available on September 19 2020”." widths={[640, 1024]} sizes="(min-width: 60rem) 60rem, 100vw" />
-        <figcaption>The EndeavourOS ARM announcement.</figcaption>
-      </figure>
-
-      <p>
-        After the online installer launched, community member Pudge challenged himself to get
-        EndeavourOS running on an ARM device. It was meant to be an article for the
-        now-discontinued Discovery magazine, but we approached him about turning it into an
-        official community-driven release instead.
-      </p>
+  <section class="section" id="reaching-arm">
+    <div class="container stack">
+      <h2>Reaching ARM</h2>
+      <div class="about post__body">
+        <figure>
+          <Image src={armImg} alt="The announcement graphic: two single-board computers lit purple — one under a tall finned heatsink, one a Raspberry Pi — beside the words “EndeavourOS ARM will be available on September 19 2020”." widths={[640, 1024]} sizes="(min-width: 60rem) 60rem, 100vw" />
+          <figcaption>The EndeavourOS ARM announcement.</figcaption>
+        </figure>
+        <p>
+          After the online installer launched, community member Pudge challenged himself to get
+          EndeavourOS running on an ARM device. It was meant to be an article for the
+          now-discontinued Discovery magazine, but we approached him about turning it into an
+          official community-driven release instead.
+        </p>
       </div>
     </div>
   </section>

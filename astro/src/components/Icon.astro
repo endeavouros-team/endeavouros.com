@@ -1,0 +1,15 @@
+---
+/*
+ * One 24x24 icon, drawn the way its kind needs: brand marks filled, the others
+ * stroked. Decorative: whatever sits next to it already names the target. Takes
+ * the icon itself, so footer links, community tiles, info cards and page heads
+ * all draw from the same two tables (lib/footer-icons.ts, lib/page-icons.ts).
+ */
+import type { FooterIcon } from '../lib/footer-icons';
+interface Props { icon: FooterIcon; class?: string; strokeWidth?: number }
+const { icon, class: cls, strokeWidth = 2 } = Astro.props;
+---
+{icon.kind === 'fill'
+  ? <svg class={cls} viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" set:html={icon.body} />
+  : <svg class={cls} viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
+         stroke-width={strokeWidth} stroke-linecap="round" stroke-linejoin="round" set:html={icon.body} />}

@@ -127,8 +127,14 @@ const site = defineCollection({
       heading: z.string(),
       links: z.array(z.object({ name: z.string(), url: z.string().url(), icon: z.enum(footerIconNames).optional() })).min(1),
     })).min(1),
+    community: z.array(z.object({ title: z.string(), text: z.string(), link: z.enum(footerIconNames) })).min(1),
   })
     .superRefine((s, ctx) => {
+      const footerIcons = new Set(s.footer.flatMap((c) => c.links.map((l) => l.icon)));
+      for (const t of s.community) {
+        if (!footerIcons.has(t.link)) ctx.addIssue({ code: z.ZodIssueCode.custom,
+          message: `community "${t.title}": no footer link has icon "${t.link}"` });
+      }
       for (const n of s.nav) {
         const ok = n.external ? n.url.startsWith('https://') : n.url.startsWith('/');
         if (!ok) ctx.addIssue({ code: z.ZodIssueCode.custom,

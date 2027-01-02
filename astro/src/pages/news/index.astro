@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
 import { newsPosts, formatDate, siteData } from '../../lib/site';
 
 const site = await siteData();
@@ -10,15 +11,12 @@ const posts = await newsPosts();
   title={`News — ${site.name}`}
   description="Release announcements and news from the EndeavourOS team."
 >
-  <section class="section">
-    <div class="container stack">
-      <h1>News</h1>
-      <p class="lede">
-        What changed on each ISO. Running systems stay current through regular updates and
-        never need reinstalling.
-      </p>
-    </div>
-  </section>
+  <PageHead title="News" icon="news">
+    <p class="lede">
+      What changed on each ISO. Running systems stay current through regular updates and
+      never need reinstalling.
+    </p>
+  </PageHead>
 
   <section class="section section--sunken">
     <div class="container">

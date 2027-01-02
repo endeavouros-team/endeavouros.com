@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
 import { siteData, formatDate } from '../lib/site';
 const site = await siteData();
 
@@ -18,15 +19,12 @@ const updated = '2026-09-05';
   title={`Privacy policy — ${site.name}`}
   description="What this website collects, what it does not, and what applies to the forum and donations instead."
 >
-  <section class="section">
-    <div class="container stack">
-      <h1>Privacy policy</h1>
-      <p class="lede">
-        This policy covers <strong>this website</strong>. The forum and the donation
-        platform have their own, linked below.
-      </p>
-    </div>
-  </section>
+  <PageHead title="Privacy policy" icon="privacy">
+    <p class="lede">
+      This policy covers <strong>this website</strong>. The forum and the donation
+      platform have their own, linked below.
+    </p>
+  </PageHead>
 
   <section class="section section--sunken">
     <div class="container stack post__body">

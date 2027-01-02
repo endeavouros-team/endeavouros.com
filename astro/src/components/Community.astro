@@ -1,0 +1,40 @@
+---
+import { siteData } from '../lib/site';
+import Icon from './Icon.astro';
+import { footerIcons } from '../lib/footer-icons';
+const site = await siteData();
+// Each tile names a footer link by its icon and takes URL and icon from it, so
+// an address changed in the footer is changed here too (site.toml checks that
+// every tile resolves).
+const links = site.footer.flatMap((c) => c.links);
+const tiles = site.community.map((t) => ({ ...t, url: links.find((l) => l.icon === t.link)!.url }));
+---
+<section class="section" id="community">
+  <div class="container stack">
+    <h2>Get involved</h2>
+    <p class="lede">
+      Join the community, get help, contribute. Newbie or pro, there's a seat for you on board.
+    </p>
+    <ul class="grid community-tiles">
+      {tiles.map((t) => (
+        <li>
+          <a class="card community-tile" href={t.url} rel="noopener noreferrer">
+            <Icon icon={footerIcons[t.link]} class="community-tile__icon" strokeWidth={2.2} />
+            <h3>{t.title}</h3>
+            <p>{t.text}</p>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+<style>
+  /* Same card as the package and bootloader sections, the whole card a link. */
+  .community-tiles { list-style: none; padding: 0; }
+  .community-tile { display: block; height: 100%; color: inherit; text-decoration: none; }
+  .community-tile:hover { border-color: var(--accent); }
+  .community-tile:hover h3 { color: var(--accent); }
+  /* :global because the svg is rendered by Icon, outside this scope. */
+  .community-tile :global(.community-tile__icon) { display: block; width: 2rem; height: 2rem;
+                           margin-block-end: 0.6rem; color: var(--accent); opacity: 0.85; }
+</style>

@@ -41,7 +41,9 @@
   --gap: 1rem;
 }
 
-/* Dark is the default, matching the current site. */
+/* Dark is the default, matching the current site. --icon colours the page-head
+   icons: a deep purple on light, the brand purple on dark, where the deep one
+   would vanish into the background. */
 :root {
   color-scheme: dark;
   --bg: #08052b;
@@ -54,6 +56,7 @@
   --accent: #7f7fff;
   --accent-hover: #a3a3ff;
   --accent-fill: #7f3fbf;
+  --icon: #7f3fbf;
   --on-fill: #ffffff;
   --focus: #ff7f7f;
   --warn: #ff7f7f;
@@ -76,6 +79,7 @@
     --accent: #7f3fbf;
     --accent-hover: #6a2fa6;
     --accent-fill: #7f3fbf;
+    --icon: #301849;
     --on-fill: #ffffff;
     --focus: #7f3fbf;
     --warn: #b23a3a;
@@ -97,6 +101,7 @@
   --accent: #7f3fbf;
   --accent-hover: #6a2fa6;
   --accent-fill: #7f3fbf;
+  --icon: #301849;
   --on-fill: #ffffff;
   --focus: #7f3fbf;
   --warn: #b23a3a;
@@ -116,6 +121,7 @@
   --accent: #7f7fff;
   --accent-hover: #a3a3ff;
   --accent-fill: #7f3fbf;
+  --icon: #7f3fbf;
   --on-fill: #ffffff;
   --focus: #ff7f7f;
   --warn: #ff7f7f;

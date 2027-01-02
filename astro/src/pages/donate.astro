@@ -1,8 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
 import { siteData } from '../lib/site';
 import { Image } from 'astro:assets';
-import cover from '../assets/donate/donate-banner.jpg';
 import ocLogo from '../assets/donate/oc-banner-2.png';
 import donateQr from '../assets/donate/donation-qr-code.png';
 const site = await siteData();
@@ -11,21 +11,14 @@ const site = await siteData();
   title={`Support us — ${site.name}`}
   description="EndeavourOS is free to download. Donations cover servers, hardware and development, handled transparently through Open Collective."
 >
-  <section class="section">
-    <div class="container stack">
-      <h1>Support us</h1>
-      <p class="lede">
-                The ISO is free to download and always will be. <a href="#how">Donations</a> keep it running.
-      </p>
-      <Image
-        src={cover}
-        alt="Astronaut illustration with the text: Thank you for donating, your trust in us! Our journey wouldn't be made possible without the generosity of our Open Collective community."
-        width={900}
-        loading="eager"
-        class="donate-cover"
-      />
-    </div>
-  </section>
+  <PageHead title="Support us" icon="donate">
+    <p class="lede">
+              The ISO is free to download and always will be. Donations keep it running.
+    </p>
+    <p class="hero__actions">
+      <a class="btn btn--primary" href="https://opencollective.com/endeavouros/donate" rel="noopener noreferrer">Donate</a>
+    </p>
+  </PageHead>
 
   <section class="section section--sunken">
     <div class="container stack">
@@ -107,14 +100,6 @@ const site = await siteData();
 </Base>
 
 <style>
-  :global(.donate-cover) {
-    display: block;
-    width: auto;
-    height: auto;
-    max-width: 100%;
-    max-height: 30rem;
-    border-radius: 0.5rem;
-  }
   .donate-oc {
     display: block;
     width: fit-content;

@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
 import { siteData } from '../lib/site';
 const site = await siteData();
 
@@ -10,7 +11,6 @@ interface Mission {
   id: string;
   title: string;
   tag?: string;
-  summary: string;
   intro: string;
   tasks: string[];
   fit: string[];
@@ -60,7 +60,6 @@ const missions: Mission[] = [
     icon: icons.support,
     title: 'Support and bug triage',
     tag: 'entry level',
-    summary: 'Help users on the forum, in chat and on GitHub, and turn real bugs into clean reports.',
     intro:
       "You're mission control for our users. You're around on the forum, in chat and on GitHub, help people when something goes wrong, and make sure real bugs reach the developers in good shape.",
     tasks: [
@@ -88,7 +87,6 @@ const missions: Mission[] = [
     icon: icons.testing,
     title: 'ISO testing',
     tag: 'entry level',
-    summary: 'Test new ISO builds on real hardware and in VMs before they reach our users.',
     intro:
       "ISO testing is no walk in the park. It can be exhausting, and it needs people who can report issues and dig out the logs we need. Before a release lifts off, you take it for a test flight on your own machines and tell us what breaks, before our users find out.",
     tasks: [
@@ -116,7 +114,6 @@ const missions: Mission[] = [
     id: 'web',
     icon: icons.web,
     title: 'Website and wiki',
-    summary: 'Keep endeavouros.com and the Discovery wiki good-looking, current and easy to navigate.',
     intro:
       'The website and wiki are the first thing new users see. They need to look good, stay current and make answers easy to find.',
     tasks: [
@@ -140,7 +137,6 @@ const missions: Mission[] = [
     id: 'ci',
     icon: icons.ci,
     title: 'CI and build automation',
-    summary: 'Keep the build and release pipeline for the ISO and packages running, and automatic.',
     intro:
       'Every ISO and package has to be built, tested and shipped. Your mission: keep that launch sequence running smoothly, and as automatic as possible.',
     tasks: [
@@ -164,7 +160,6 @@ const missions: Mission[] = [
     id: 'installer',
     icon: icons.installer,
     title: 'Installer and hardware support',
-    summary: 'Build the ISO, its live session and the installer, and make it boot on as much hardware as possible.',
     intro:
       'This is the cockpit: the ISO itself, the live environment users boot into, and the Calamares installer that brings EndeavourOS to their disk. And one ISO has to boot on as much hardware as possible, from the newest GPU to old legacy cards.',
     tasks: [
@@ -195,7 +190,6 @@ const missions: Mission[] = [
     id: 'tools',
     icon: icons.tools,
     title: 'Tools and apps',
-    summary: 'Build the next generation of the Welcome app and our other GUI tools.',
     intro:
       'The Welcome app and our other helper and system management tools are the friendly faces of EndeavourOS. They greet new users, help with first steps and handle everyday tasks. Your mission: fix them, enhance them and build their next generation.',
     tasks: [
@@ -221,32 +215,18 @@ const missions: Mission[] = [
   title={`Join the crew — ${site.name}`}
   description="EndeavourOS is looking for new crew members: support, ISO testing, web, CI, installer and tools. Pick a mission and come aboard."
 >
-  <section class="section">
-    <div class="container stack">
-      <h1>Join the EndeavourOS crew</h1>
-      <p class="lede">
-        EndeavourOS is looking for new crew members, and you don't have to be able to fly the
-        whole ship to come aboard.
-      </p>
-      <p>
-        We're a small volunteer team behind an Arch-based distro with one of the friendliest
-        communities in the Linux galaxy. Get It, Break It, Love It isn't just our motto, it's how
-        we work. Below are our missions. Pick the one that fits you, start small,
-        and grow from there. Every role comes with onboarding from the people who built the thing.
-      </p>
-      <ul class="grid mission-grid">
-        {missions.map((m, i) => (
-          <li class="card">
-            <svg class="mission-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
-                 stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={m.icon} />
-            <p class="mission-label">Mission {i + 1}{m.tag && ` · ${m.tag}`}</p>
-            <h2><a href={`#${m.id}`}>{m.title}</a></h2>
-            <p>{m.summary}</p>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
+  <PageHead title="Join the EndeavourOS crew" icon="join">
+    <p class="lede">
+      EndeavourOS is looking for new crew members, and you don't have to be able to fly the
+      whole ship to come aboard.
+    </p>
+    <p>
+      We're a small volunteer team behind an Arch-based distro with one of the friendliest
+      communities in the Linux galaxy. Get It, Break It, Love It isn't just our motto, it's how
+      we work. Below are our missions. Pick the one that fits you, start small,
+      and grow from there. Every role comes with onboarding from the people who built the thing.
+    </p>
+  </PageHead>
 
   {missions.map((m, i) => (
     <section class={i % 2 === 0 ? 'section section--sunken' : 'section'} id={m.id}>
@@ -340,10 +320,6 @@ const missions: Mission[] = [
   .mission-label { font-size: 0.8125rem; font-weight: 600; text-transform: uppercase;
                    letter-spacing: 0.08em; color: var(--ink-3); }
   .mission-label + h2 { margin-block-start: 0.25rem; }
-  /* Six missions: 3 per row on wide screens, 2 on medium, 1 on phones, so rows stay even. */
-  .mission-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  @media (max-width: 60rem) { .mission-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 36rem) { .mission-grid { grid-template-columns: 1fr; } }
   /* Four life-on-board cards: 4 per row, 2 on medium screens, 1 on phones. */
   .life-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   @media (max-width: 60rem) { .life-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

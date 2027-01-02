@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
 import { siteData } from '../lib/site';
 
 import logoHorizontalBlack from '../assets/media/logo-horizontal-black.png';
@@ -33,15 +34,20 @@ const desktops = (await getCollection('desktops'))
   title={`Media and logos — ${site.name}`}
   description="EndeavourOS logos and desktop screenshots for blogs, articles and videos, plus the branding guidelines."
 >
-  <section class="section">
-    <div class="container stack">
-      <h1>Media and logos</h1>
-      <p class="lede">
-        Writing about EndeavourOS, or making a video about it? Help yourself to anything on
-        this page.
-      </p>
-    </div>
-  </section>
+  <PageHead title="Media and logos" icon="media">
+    <p class="lede">
+      Writing about EndeavourOS, or making a video about it? Help yourself to anything on
+      this page.
+    </p>
+    <p class="hero__actions">
+      <a class="btn btn--primary" href="https://github.com/endeavouros-team/artwork-images-logo/raw/refs/heads/master/Press-Packs/EndeavourOS_Logo_Icons_2025.zip" rel="noopener noreferrer">
+        Download the full logo set
+      </a>
+      <a class="btn btn--ghost" href="https://github.com/endeavouros-team/Branding/blob/main/README.md" rel="noopener noreferrer">
+        Branding guidelines
+      </a>
+    </p>
+  </PageHead>
 
   <section class="section section--sunken">
     <div class="container stack">
@@ -65,20 +71,12 @@ const desktops = (await getCollection('desktops'))
           </li>
         ))}
       </ul>
-      <p class="hero__actions">
-        <a class="btn btn--primary" href="https://github.com/endeavouros-team/artwork-images-logo/raw/refs/heads/master/Press-Packs/EndeavourOS_Logo_Icons_2025.zip" rel="noopener noreferrer">
-          Download the full logo set
-        </a>
-        <a class="btn btn--ghost" href="https://github.com/endeavouros-team/Branding/blob/main/README.md" rel="noopener noreferrer">
-          Branding guidelines
-        </a>
-      </p>
     </div>
   </section>
 
   <section class="section">
     <div class="container stack">
-      <h2 id="desktops">Desktops and window managers</h2>
+      <h2 id="desktops">Desktop screenshots</h2>
       <p>
         EndeavourOS installs KDE Plasma by default, and the online installer offers each of
         these as an alternative.

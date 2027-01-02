@@ -105,13 +105,16 @@ code, kbd, pre { font-family: var(--font-mono); font-size: 0.9375em; }
 /*
  * ---------- header ----------
  */
+/* Height of the header bar, read by the bar itself and by the hero, which fills
+ * the rest of the first screen. The hamburger range below sets it lower. */
+:root { --header-h: 4rem; }
 .site-header {
   position: sticky; inset-block-start: 0; z-index: 5;
   background: color-mix(in srgb, var(--bg) 88%, transparent);
   backdrop-filter: blur(8px);
   border-block-end: 1px solid var(--rule);
 }
-.site-header__inner { display: flex; align-items: center; gap: 0.5rem; min-height: 4rem; }
+.site-header__inner { display: flex; align-items: center; gap: 0.5rem; min-height: var(--header-h); }
 /*
  * The official horizontal lockup, inlined. Its wordmark path is currentColor,
  * so it follows --ink between themes while the tri-colour mark stays fixed.
@@ -179,6 +182,10 @@ code, kbd, pre { font-family: var(--font-mono); font-size: 0.9375em; }
 }
 .desktops__tabs label:hover { color: var(--accent); border-color: var(--accent); }
 .desktops__panel { display: none; margin: 0; }
+/* Cap the screenshot so heading, text, tabs and picture fit on one screen
+ * together: on a wide but short window the 16:9 picture would otherwise run
+ * past the bottom edge. */
+.desktops__panels { max-width: max(22rem, calc((100svh - 28rem) * 16 / 9)); }
 .shot { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover;
          border-radius: var(--radius, 0.75rem); border: 1px solid var(--rule);
          box-shadow: 0 1.25rem 3rem -1.5rem color-mix(in srgb, var(--accent-fill) 45%, transparent); }
@@ -228,6 +235,28 @@ code, kbd, pre { font-family: var(--font-mono); font-size: 0.9375em; }
               margin-block-end: 1rem; }
 
 /*
+ * ---------- jump strip ----------
+ * Added by lib/section-nav.ts to every page with two or more headed sections.
+ * From 48rem up the page head fills the first screen below the sticky header
+ * (its bar plus the 1px border), its content centred and the strip on its bottom
+ * edge, so the strip closes the screen and the next section starts at the fold.
+ * On a phone the strip would fill a screen of its own before any content, and
+ * scrolling is what a phone does anyway: it is hidden there.
+ */
+.section-nav { display: none; }
+@media (min-width: 48rem) {
+  main > .page-head { min-height: calc(100svh - var(--header-h) - 1px); display: flex; flex-direction: column;
+               padding-block-end: 0; }
+  main > .page-head > .container { margin-block: auto; }
+  .section-nav { display: block; margin-block-start: clamp(2.5rem, 6vw, 4rem); text-align: start; }
+  .section-nav ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; }
+  .section-nav li { margin-block: 1.1rem; border-inline-start: 1px solid var(--rule); }
+  .section-nav a { display: block; padding: 0.15rem 1.5rem 0.15rem 1rem; color: var(--ink); font-weight: 600;
+                   font-size: 0.875rem; text-decoration: none; }
+  .section-nav a:hover { color: var(--accent); }
+}
+
+/*
  * ---------- hero ----------
  */
 .hero { padding-block: clamp(3.5rem, 10vw, 7rem); text-align: center; position: relative; overflow: hidden; }
@@ -243,7 +272,9 @@ code, kbd, pre { font-family: var(--font-mono); font-size: 0.9375em; }
  * Below 48rem it stacks and the whole block centres.
  */
 .hero__inner { display: grid; gap: clamp(1.5rem, 4vw, 3rem); justify-items: center; }
-.hero__mark { width: clamp(6rem, 14vw, 10.5rem); height: auto; }
+.hero__mark { width: clamp(4rem, 8vw, 6.5rem); height: auto; }
+/* The stroke icons other pages carry in the mark's place (colour per theme). */
+.hero__icon { height: clamp(4rem, 8vw, 6.5rem); color: var(--icon); }
 .hero__text { min-width: 0; }
 
 /*
@@ -260,6 +291,7 @@ code, kbd, pre { font-family: var(--font-mono); font-size: 0.9375em; }
              font-size: clamp(1.05rem, 2.2vw, 1.3rem); color: var(--ink-2);
              text-wrap: balance; }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; margin-block-start: 2rem; }
+
 .hero__meta { margin-block-start: 1.25rem; font-size: 0.875rem; color: var(--ink-3); }
 .hero__meta code { color: var(--ink-2); }
 
@@ -450,7 +482,7 @@ table.mirrors { width: 100%; border-collapse: collapse; }
  */
 @media (max-width: 63.99rem) {
   .js .nav-toggle { display: inline-flex; }
-  .js .site-header__inner { min-height: 3.5rem; }
+  .js { --header-h: 3.5rem; }
 
   .js .nav__list {
     display: none;
@@ -575,11 +607,9 @@ table.mirrors { width: 100%; border-collapse: collapse; }
 
 /*
  * ---------- about us ----------
- * Cover under the title, then a reading column at the width of a news post.
+ * Each block of the story is a reading column at the width of a news post.
  */
-.about-cover { width: 100%; max-width: 60rem; border-radius: var(--radius);
-               border: 1px solid var(--rule); box-shadow: var(--shadow); }
-.about { max-width: 45rem; margin-block-start: clamp(1.5rem, 4vw, 2.25rem); }
+.about { max-width: 45rem; }
 .about-pair { display: grid; gap: 0.75rem; grid-template-columns: 1fr; }
 .about-pair img { width: 100%; height: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin: 0; }
 .about-pair figcaption { grid-column: 1 / -1; }

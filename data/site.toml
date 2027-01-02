@@ -109,3 +109,26 @@ icon = "merch"
 name = "Join the crew"
 url  = "https://endeavouros.com/join/"
 icon = "join"
+
+# Tiles of the community section on the homepage. link is the icon name of a
+# footer link above: the tile takes that link's URL and icon, so every address
+# still has one home.
+[[community]]
+title = "Forum"
+text  = "Ask, answer and share your setup with the crew."
+link  = "forum"
+
+[[community]]
+title = "Chat"
+text  = "Quick help in the official Telegram help chat."
+link  = "telegram"
+
+[[community]]
+title = "Join"
+text  = "Test ISOs, fix bugs, write docs: pick your mission."
+link  = "join"
+
+[[community]]
+title = "Development"
+text  = "Every line of our code is open on GitHub."
+link  = "github"

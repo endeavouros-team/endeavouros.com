@@ -1,5 +1,6 @@
 ---
 import { siteData } from '../lib/site';
+import Icon from './Icon.astro';
 import { footerIcons } from '../lib/footer-icons';
 const site = await siteData();
 ---
@@ -12,14 +13,7 @@ const site = await siteData();
           <ul>
             {col.links.map((l) => (
               <li><a href={l.url} rel="noopener noreferrer">
-                {l.icon && (() => {
-                  const ic = footerIcons[l.icon];
-                  // Decorative: the link text next to it already names the target.
-                  return ic.kind === 'fill'
-                    ? <svg class="site-footer__icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" set:html={ic.body} />
-                    : <svg class="site-footer__icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
-                           stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" set:html={ic.body} />;
-                })()}{l.name}</a></li>
+                {l.icon && <Icon icon={footerIcons[l.icon]} class="site-footer__icon" strokeWidth={2.2} />}{l.name}</a></li>
             ))}
           </ul>
         </div>

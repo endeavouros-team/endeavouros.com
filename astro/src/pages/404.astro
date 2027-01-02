@@ -1,12 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
 ---
 <Base title="Page not found — EndeavourOS">
-  <section class="section">
-    <div class="container stack">
-      <h1>Page not found</h1>
-      <p class="lede">That page does not exist. The address may have changed when the site moved.</p>
-      <p><a class="btn btn--primary" href="/">Back to the homepage</a></p>
-    </div>
-  </section>
+  <PageHead title="Page not found" icon="lost">
+    <p class="lede">That page does not exist. The address may have changed when the site moved.</p>
+    <p><a class="btn btn--primary" href="/">Back to the homepage</a></p>
+  </PageHead>
 </Base>

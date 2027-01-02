@@ -208,6 +208,18 @@ def check_site(doc: dict) -> None:
                 # because nothing the site links to is served over plain http.
                 fail(lwhere, f"url must be https, got {url!r}")
 
+    # Community tiles borrow URL and icon from a footer link, named by its icon.
+    icons = {l.get("icon") for c in footer for l in c.get("links", []) if l.get("icon")}
+    tiles = doc.get("community", [])
+    if not tiles:
+        fail("site.toml", "no [[community]] entries")
+    for i, t in enumerate(tiles):
+        where = f"site.toml community[{i}] {t.get('title', '?')!r}"
+        if not t.get("title") or not t.get("text"):
+            fail(where, "needs both title and text")
+        if t.get("link") not in icons:
+            fail(where, f"link {t.get('link')!r} is not the icon of any footer link")
+
     # lib/site.ts forumUrl() resolves the discuss-this link on every news post by
     # origin rather than by link text, and throws when it finds nothing. Catch
     # that here, where the message can say which files are involved.
